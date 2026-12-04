@@ -42,3 +42,27 @@ def test_explainer_link_opens_new_tab():
     html = explainer_link_html()
     assert html.count('target="_blank"') == 1
     assert html.count('rel="noopener"') == 1
+
+
+# --- Explainer button (v6.8): styled like Market Breadth's, but compact -------
+
+
+def test_explainer_link_is_a_button():
+    html = explainer_link_html()
+    assert 'class="explainer-btn"' in html
+    assert "Today's Uptrend Ratio, Explained Simply &rarr;" in html
+    assert "background:#2f66d0" in html
+    assert "color:#fff" in html
+
+
+def test_explainer_button_stays_smaller_than_kpi_cards():
+    # Inline, not full width, and small text, so the KPI cards above stay the focus
+    html = explainer_link_html()
+    assert "display:inline-block" in html
+    assert "width:100%" not in html
+    assert "font-size:0.9em" in html
+
+
+def test_explainer_button_has_short_caption():
+    html = explainer_link_html()
+    assert "A plain-English read of today's chart, updated daily" in html

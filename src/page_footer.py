@@ -31,12 +31,19 @@ EXPLAINER_URL = "https://tradermonty.github.io/uptrend-dashboard/"
 
 
 def explainer_link_html() -> str:
-    link = 'target="_blank" rel="noopener" style="color:#0366d6;text-decoration:none;"'
+    # A filled button like the Market Breadth page's, so it is noticed, but inline and
+    # small (not full width) so the KPI cards above stay the main focus.
+    button = (
+        "display:inline-block;background:#2f66d0;color:#fff;font-size:0.9em;"
+        "font-weight:600;padding:6px 14px;border-radius:6px;text-decoration:none;"
+    )
     return (
-        '<p style="font-size:0.9em;margin:2px 0 10px;">'
-        "New to market breadth? "
-        f'<a href="{EXPLAINER_URL}latest/en.html" {link}>'
-        "Read today's one-minute explainer &rarr;</a></p>"
+        '<div style="margin:4px 0 12px;">'
+        f'<a class="explainer-btn" href="{EXPLAINER_URL}latest/en.html" '
+        f'target="_blank" rel="noopener" style="{button}">'
+        "Today's Uptrend Ratio, Explained Simply &rarr;</a>"
+        '<div style="color:#777;font-size:0.8em;margin-top:4px;">'
+        "A plain-English read of today's chart, updated daily</div></div>"
     )
 
 
