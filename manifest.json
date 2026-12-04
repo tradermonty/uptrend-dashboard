@@ -1,5 +1,18 @@
 [
  {
+  "date": "2026-12-04",
+  "ratio_pct": 17.6,
+  "count": 485,
+  "total": 2763,
+  "score": 50.9,
+  "zone": "Neutral",
+  "exposure": "Reduced Exposure (60-80%)",
+  "pages": {
+   "en": "2026/12/2026-12-04-en.html",
+   "ja": "2026/12/2026-12-04-ja.html"
+  }
+ },
+ {
   "date": "2026-12-03",
   "ratio_pct": 18.0,
   "count": 498,
