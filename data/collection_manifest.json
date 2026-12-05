@@ -3,7 +3,7 @@
   "session_date": "2026-12-04",
   "scope": "all",
   "dry_run": false,
-  "generated_at": "2026-12-04T22:06:29.122964+00:00",
+  "generated_at": "2026-12-05T02:58:28.469706+00:00",
   "aborted": null,
   "coverage": {
     "expected": 161,
@@ -18,7 +18,7 @@
   "worksheets": {
     "all": {
       "outcome": "persisted",
-      "count": 485,
+      "count": 486,
       "total": 2763,
       "stored": true
     },
@@ -42,7 +42,7 @@
     },
     "sec_consumerdefensive": {
       "outcome": "persisted",
-      "count": 25,
+      "count": 26,
       "total": 120,
       "stored": true
     },
@@ -656,7 +656,7 @@
     },
     "ind_packagedfoods": {
       "outcome": "persisted",
-      "count": 4,
+      "count": 5,
       "total": 34,
       "stored": true
     },
