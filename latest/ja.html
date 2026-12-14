@@ -3,320 +3,291 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>米国株アップトレンド比率 2026年12月11日</title>
-<script type="application/json" id="uptrend-facts">{"date": "2026-12-11", "ratio_pct": 10.3, "count": 280, "total": 2707, "score": 30.8}</script>
+<title>米国株の上昇トレンド比率 2026年12月14日</title>
+<script type="application/json" id="uptrend-facts">{"date": "2026-12-14", "ratio_pct": 9.9, "count": 267, "total": 2699, "score": 29.8}</script>
 <style>
 :root{
-  --bg:#f7f7f4;--fg:#1d1f24;--muted:#626670;--card:#ffffff;--line:#e2e2dc;
-  --track:#e7e8eb;--grid:#e4e4e4;
-  --acc:#2a6fdb;--acct:#d8e5fa;
-  --red:#d64545;--redt:#f8dcdc;
-  --org:#d9821a;--orgt:#f8e6cc;
+  --bg:#f8f7f3;--card:#ffffff;--fg:#1c1c1e;--muted:#6a6a70;--line:#e2e0da;
+  --track:#ebe9e3;--up:#2f6fd6;--down:#d4483b;--warn:#d98a1c;--soft:#9a9aa2;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#121418;--fg:#eceef2;--muted:#a3a8b3;--card:#1b1e24;--line:#2d3139;
-    --track:#30343c;--grid:#2b2f37;
-    --acc:#6aa3ff;--acct:#22314d;
-    --red:#ff6b6b;--redt:#4a2428;
-    --org:#f0a648;--orgt:#4a361b;
+    --bg:#121214;--card:#1c1c20;--fg:#ececef;--muted:#a3a3ab;--line:#34343b;
+    --track:#2b2b31;--up:#6fa3ff;--down:#ff7b6c;--warn:#f0b25a;--soft:#6c6c75;
   }
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
   background:var(--bg);color:var(--fg);
-  font-family:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
-  line-height:1.7;overflow-wrap:anywhere;
+  font-family:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;
+  line-height:1.7;font-size:16px;overflow-wrap:anywhere;
 }
 main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
-.kicker{margin:0 0 6px;font-size:.85rem;color:var(--muted)}
-h1{margin:0 0 16px;font-size:1.6rem;line-height:1.45}
-h1 .big{display:inline-block;font-size:2.6rem;color:var(--acc);line-height:1.1;margin:0 .1em}
-h2{margin:0 0 10px;font-size:1.15rem;line-height:1.5}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
-figure{margin:0}
+.date{color:var(--muted);font-size:14px;margin:0 0 4px}
+h1{font-size:26px;line-height:1.45;margin:0 0 8px;font-weight:800}
+h1 .big{color:var(--down);font-size:40px}
+.lead{margin:0 0 20px;color:var(--muted)}
+.lead b{color:var(--fg)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 16px}
+h2{font-size:18px;margin:0 0 10px;line-height:1.5}
+.cap{margin:10px 0 0;font-size:15px}
+.note{margin:6px 0 0;font-size:13px;color:var(--muted)}
 svg{display:block;width:100%;height:auto}
-.waffle{max-width:240px;margin:4px auto 10px}
-p{margin:8px 0 0}
-.note{font-size:.85rem;color:var(--muted)}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--muted);margin-top:6px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
-.d-acc{background:var(--acc)}.d-red{background:var(--red)}.d-gray{background:var(--muted)}
-.reading{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--orgt)}
-.sowhat{font-size:1.1rem;font-weight:700;text-align:center;margin:24px 4px 12px}
-.disclaimer{font-size:.8rem;color:var(--muted);text-align:center;margin:0}
-/* SVG colors */
-.tx{fill:var(--fg)}.tm{fill:var(--muted)}
-.f-acc{fill:var(--acc)}.f-acct{fill:var(--acct)}.f-red{fill:var(--red)}.f-redt{fill:var(--redt)}
-.f-org{fill:var(--org)}.f-orgt{fill:var(--orgt)}.f-track{fill:var(--track)}.f-gray{fill:var(--muted)}
-.s-acc{stroke:var(--acc)}.s-red{stroke:var(--red)}.s-grid{stroke:var(--grid)}.s-fg{stroke:var(--fg)}.s-muted{stroke:var(--muted)}
-.b{font-weight:700}
+svg text{font-family:inherit}
+.t{fill:var(--muted);font-size:11px}
+.tb{fill:var(--fg);font-size:12px;font-weight:700}
+.tup{fill:var(--up);font-size:11px;font-weight:700}
+.tdn{fill:var(--down);font-size:11px;font-weight:700}
+.tw{fill:var(--warn);font-size:11px;font-weight:700}
+.grid{stroke:var(--line);stroke-width:1}
+.trk{fill:var(--track)}
+.fup{fill:var(--up)}
+.fdn{fill:var(--down)}
+.fbg{fill:var(--card)}
+.lup{stroke:var(--up);fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.thin{stroke-width:1.4}
+.ldn{stroke:var(--down);stroke-width:1.2;stroke-dasharray:4 3}
+.lwarn{stroke:var(--warn);stroke-width:1.2;stroke-dasharray:4 3}
+.lsoft{stroke:var(--soft);stroke-width:2}
+.comp{list-style:none;margin:12px 0 0;padding:0}
+.comp li{margin:0 0 8px;font-size:13px}
+.comp .row{display:flex;justify-content:space-between;gap:8px}
+.comp .w{color:var(--muted)}
+.bar{height:8px;background:var(--track);border-radius:4px;overflow:hidden;margin-top:2px}
+.bar i{display:block;height:100%;background:var(--up)}
+.bar i.low{background:var(--down)}
+.zone{display:inline-block;background:var(--track);border-radius:8px;padding:2px 8px;font-weight:700}
+.sowhat{font-size:17px;font-weight:700;margin:24px 0 8px;line-height:1.6}
+.disc{font-size:12px;color:var(--muted);margin:0}
 </style>
 </head>
-<body><nav id="explainer-nav" style="font:13px/1.6 system-ui,sans-serif;padding:8px 16px;text-align:center;opacity:.85"><a href="https://uptrend-dashboard.streamlit.app/" style="color:inherit">← ダッシュボード</a> · <a href="../index.html" style="color:inherit">一覧</a> · <a href="ja.html" style="color:inherit">最新</a> · <a href="../2026/12/2026-12-10-ja.html" style="color:inherit">← 前の日</a> · <a href="../2026/12/2026-12-11-en.html" style="color:inherit">English</a></nav>
+<body><nav id="explainer-nav" style="font:13px/1.6 system-ui,sans-serif;padding:8px 16px;text-align:center;opacity:.85"><a href="https://uptrend-dashboard.streamlit.app/" style="color:inherit">← ダッシュボード</a> · <a href="../index.html" style="color:inherit">一覧</a> · <a href="ja.html" style="color:inherit">最新</a> · <a href="../2026/12/2026-12-11-ja.html" style="color:inherit">← 前の日</a> · <a href="../2026/12/2026-12-14-en.html" style="color:inherit">English</a></nav>
 <main>
 
-<header>
-  <p class="kicker">米国株アップトレンド比率｜2026年12月11日</p>
-  <h1>上り坂にいる米国株は、いま<span class="big"><span data-fact="ratio_pct">10.3%</span></span>だけ。</h1>
-</header>
+<p class="date">2026年12月14日 ・ 米国株</p>
+<h1>いま上を向いている米国株は、全体の<br><span class="big"><span data-fact="ratio_pct">9.9%</span></span> だけ。</h1>
+<p class="lead">追いかけている<b>2699銘柄</b>のうち、上昇トレンドにあるのは<b><span data-fact="count">267</span>銘柄</b>。</p>
 
 <section>
-  <figure>
-    <svg class="waffle" viewBox="0 0 200 200" role="img" aria-label="100マスのうち10.3マス分に色がついた図">
-      <defs>
-        <pattern id="off" width="20" height="20" patternUnits="userSpaceOnUse">
-          <rect x="1" y="1" width="18" height="18" rx="3" class="f-track"/>
-        </pattern>
-        <pattern id="on" width="20" height="20" patternUnits="userSpaceOnUse">
-          <rect x="1" y="1" width="18" height="18" rx="3" class="f-acc"/>
-        </pattern>
-      </defs>
-      <rect x="0" y="0" width="200" height="200" fill="url(#off)"/>
-      <rect x="0" y="0" width="200" height="20" fill="url(#on)"/>
-      <rect x="0" y="20" width="6.4" height="20" fill="url(#on)"/>
-    </svg>
-  </figure>
-  <h2>1マス＝1%。青いマスが「上り坂」の株</h2>
-  <p>追跡している2,707銘柄のうち、上昇トレンドにあるのは<span data-fact="count">280</span>銘柄。この割合が「アップトレンド比率」です。</p>
+  <h2>① 「上昇トレンド比率」ってなに?</h2>
+  <svg viewBox="0 0 340 78" role="img" aria-label="2699銘柄のうち267銘柄、9.9%が上昇トレンド">
+    <text x="10" y="16" class="tup">上向き 267銘柄</text>
+    <text x="330" y="16" class="t" text-anchor="end">全体 2699銘柄</text>
+    <rect x="10" y="24" width="320" height="30" rx="6" class="trk"/>
+    <rect x="10" y="24" width="31.7" height="30" rx="6" class="fup"/>
+    <text x="10" y="72" class="t">0%</text>
+    <text x="330" y="72" class="t" text-anchor="end">100%</text>
+  </svg>
+  <p class="cap">追いかけている米国株のうち、<b>上昇トレンドにある株の割合</b>です。</p>
+  <p class="note">株価指数が「クラスの平均点」なら、これは「調子のいい生徒が何人いるか」。</p>
 </section>
 
 <section>
-  <figure>
-    <svg viewBox="0 0 340 110" role="img" aria-label="0%から50%のものさし。今日の10.3%は売られすぎライン9.7%のすぐ上">
-      <rect x="20" y="40" width="300" height="16" rx="3" class="f-track"/>
-      <rect x="20" y="40" width="58.2" height="16" class="f-redt"/>
-      <rect x="242" y="40" width="78" height="16" class="f-orgt"/>
-      <line x1="78.2" y1="34" x2="78.2" y2="62" class="s-red" stroke-width="2" stroke-dasharray="3 2"/>
-      <line x1="242" y1="34" x2="242" y2="62" stroke="var(--org)" stroke-width="2" stroke-dasharray="3 2"/>
-      <line x1="158.6" y1="38" x2="158.6" y2="58" class="s-muted" stroke-width="2"/>
-      <circle cx="26.6" cy="48" r="3" class="f-gray"/>
-      <circle cx="285.8" cy="48" r="3" class="f-gray"/>
-      <polygon points="81.8,39 76.3,28 87.3,28" class="f-acc"/>
-      <text x="81.8" y="21" text-anchor="middle" font-size="13" class="tx b">今日 10.3%</text>
-      <text x="78.2" y="77" text-anchor="middle" font-size="11" class="f-red">売られすぎ 9.7%</text>
-      <text x="158.6" y="77" text-anchor="middle" font-size="11" class="tm">真ん中 23.1%</text>
-      <text x="242" y="77" text-anchor="middle" font-size="11" class="f-org">過熱 37.0%</text>
-      <text x="20" y="98" font-size="11" class="tm">最低 1.1%（2025/4/8）</text>
-      <text x="320" y="98" text-anchor="end" font-size="11" class="tm">最高 44.3%</text>
-    </svg>
-  </figure>
-  <h2>ものさしで見ると「売られすぎ」ラインのすぐ上</h2>
-  <p>2023年8月からの859日のうち、今日より低かった日は80日だけ。</p>
+  <h2>② この1か月半:落ちて、戻して、また落ちた</h2>
+  <svg viewBox="0 0 340 196" role="img" aria-label="2026年11月3日から12月14日までの上昇トレンド比率の推移">
+    <line x1="30" y1="20" x2="330" y2="20" class="grid"/>
+    <line x1="30" y1="70" x2="330" y2="70" class="grid"/>
+    <line x1="30" y1="120" x2="330" y2="120" class="grid"/>
+    <line x1="30" y1="170" x2="330" y2="170" class="grid"/>
+    <text x="26" y="24" class="t" text-anchor="end">30%</text>
+    <text x="26" y="74" class="t" text-anchor="end">20%</text>
+    <text x="26" y="124" class="t" text-anchor="end">10%</text>
+    <text x="26" y="174" class="t" text-anchor="end">0%</text>
+    <line x1="30" y1="121.5" x2="330" y2="121.5" class="ldn"/>
+    <text x="34" y="135" class="tdn">売られすぎライン 9.7%</text>
+    <polyline class="lup" points="30,54 40.3,62 50.7,39 61,68 71.4,71.5 81.7,47 92.1,48.5 102.4,47.5 112.8,57 123.1,58.5 133.4,77 143.8,98.5 154.1,97.5 164.5,121 174.8,135.5 185.2,112.5 195.5,104 205.9,100 216.2,87 226.6,95 236.9,93.5 247.2,80.5 257.6,80 267.9,82 278.3,75.5 288.6,77.5 299,85 309.3,116.5 319.7,118.5 330,120.5"/>
+    <circle cx="174.8" cy="135.5" r="4" class="fdn"/>
+    <text x="174.8" y="153" class="tdn" text-anchor="middle">6.9%</text>
+    <circle cx="278.3" cy="75.5" r="4" class="fup"/>
+    <text x="278.3" y="65" class="tup" text-anchor="middle">18.9%</text>
+    <circle cx="330" cy="120.5" r="4.5" class="fdn"/>
+    <text x="332" y="142" class="tdn" text-anchor="end">今日 9.9%</text>
+    <text x="30" y="188" class="t">11/3</text>
+    <text x="174.8" y="188" class="t" text-anchor="middle">11/20</text>
+    <text x="278.3" y="188" class="t" text-anchor="middle">12/7</text>
+    <text x="330" y="188" class="t" text-anchor="end">12/14</text>
+  </svg>
+  <p class="cap">11月20日に6.9%まで落ち、12月7日に18.9%まで回復。でも今日はまた9.9%へ。</p>
 </section>
 
 <section>
-  <figure>
-    <svg viewBox="0 0 340 200" role="img" aria-label="10月30日から12月11日までの推移。11月20日に6.9%で底、12月7日に18.9%まで戻り、12月11日は10.3%">
-      <line x1="30" y1="170" x2="325" y2="170" class="s-grid"/>
-      <line x1="30" y1="120" x2="325" y2="120" class="s-grid"/>
-      <line x1="30" y1="70" x2="325" y2="70" class="s-grid"/>
-      <line x1="30" y1="20" x2="325" y2="20" class="s-grid"/>
-      <text x="24" y="174" text-anchor="end" font-size="10" class="tm">0%</text>
-      <text x="24" y="124" text-anchor="end" font-size="10" class="tm">10%</text>
-      <text x="24" y="74" text-anchor="end" font-size="10" class="tm">20%</text>
-      <text x="24" y="24" text-anchor="end" font-size="10" class="tm">30%</text>
-      <line x1="30" y1="121.5" x2="325" y2="121.5" class="s-red" stroke-width="1.5" stroke-dasharray="4 3"/>
-      <text x="325" y="135" text-anchor="end" font-size="10" class="f-red">売られすぎ 9.7%</text>
-      <polygon class="f-acct" opacity=".7" points="30,48 40,54 50,62 60,39 70,68 80,71.5 90,47 100,48.5 110,47.5 120,57 130,58.5 140,77 150,98.5 160,97.5 170,121 180,135.5 190,112.5 200,104 210,100 220,87 230,95 240,93.5 250,80.5 260,80 270,82 280,75.5 290,77.5 300,85 310,116.5 320,118.5 320,170 30,170"/>
-      <polyline fill="none" class="s-acc" stroke-width="2.5" stroke-linejoin="round" points="30,48 40,54 50,62 60,39 70,68 80,71.5 90,47 100,48.5 110,47.5 120,57 130,58.5 140,77 150,98.5 160,97.5 170,121 180,135.5 190,112.5 200,104 210,100 220,87 230,95 240,93.5 250,80.5 260,80 270,82 280,75.5 290,77.5 300,85 310,116.5 320,118.5"/>
-      <circle cx="180" cy="135.5" r="4" class="f-red"/>
-      <circle cx="280" cy="75.5" r="3.5" class="f-acc"/>
-      <circle cx="320" cy="118.5" r="4.5" class="f-acc"/>
-      <text x="180" y="153" text-anchor="middle" font-size="11" class="f-red b">6.9%</text>
-      <text x="280" y="65" text-anchor="middle" font-size="11" class="tx">18.9%</text>
-      <text x="325" y="107" text-anchor="end" font-size="12" class="tx b">今日 10.3%</text>
-      <text x="30" y="190" text-anchor="middle" font-size="10" class="tm">10/30</text>
-      <text x="180" y="190" text-anchor="middle" font-size="10" class="tm">11/20</text>
-      <text x="280" y="190" text-anchor="middle" font-size="10" class="tm">12/7</text>
-      <text x="325" y="190" text-anchor="end" font-size="10" class="tm">12/11</text>
-    </svg>
-  </figure>
-  <h2>一度戻したのに、また沈んだ</h2>
-  <p>11月20日に6.9%まで落ち、12月7日には18.9%まで回復。でも、ここ2日で10%台に逆戻り。</p>
+  <h2>③ 業種別に見ると、上向きは11業種中3業種だけ</h2>
+  <svg viewBox="0 0 340 280" role="img" aria-label="11業種別の上昇トレンド比率">
+    <line x1="163.1" y1="18" x2="163.1" y2="272" class="ldn"/>
+    <text x="163.1" y="12" class="tdn" text-anchor="middle">売られすぎ 9.7%</text>
+
+    <text x="94" y="35" class="t" text-anchor="end">通信サービス</text>
+    <rect x="100" y="24" width="183.3" height="14" rx="3" class="fup"/>
+    <text x="287.3" y="35" class="tup">28.2% ▲</text>
+
+    <text x="94" y="58" class="t" text-anchor="end">ヘルスケア</text>
+    <rect x="100" y="47" width="135.2" height="14" rx="3" class="fup"/>
+    <text x="239.2" y="58" class="t">20.8%</text>
+
+    <text x="94" y="81" class="t" text-anchor="end">テクノロジー</text>
+    <rect x="100" y="70" width="100.8" height="14" rx="3" class="fup"/>
+    <text x="204.8" y="81" class="t">15.5%</text>
+
+    <text x="94" y="104" class="t" text-anchor="end">生活必需品</text>
+    <rect x="100" y="93" width="78.7" height="14" rx="3" class="fup"/>
+    <text x="182.7" y="104" class="t">12.1%</text>
+
+    <text x="94" y="127" class="t" text-anchor="end">資本財</text>
+    <rect x="100" y="116" width="58.5" height="14" rx="3" class="fdn"/>
+    <text x="168" y="127" class="t">9.0%</text>
+
+    <text x="94" y="150" class="t" text-anchor="end">一般消費財</text>
+    <rect x="100" y="139" width="50.1" height="14" rx="3" class="fdn"/>
+    <text x="168" y="150" class="t">7.7%</text>
+
+    <text x="94" y="173" class="t" text-anchor="end">不動産</text>
+    <rect x="100" y="162" width="34.5" height="14" rx="3" class="fdn"/>
+    <text x="168" y="173" class="t">5.3%</text>
+
+    <text x="94" y="196" class="t" text-anchor="end">公益</text>
+    <rect x="100" y="185" width="26.7" height="14" rx="3" class="fdn"/>
+    <text x="168" y="196" class="tup">4.1% ▲</text>
+
+    <text x="94" y="219" class="t" text-anchor="end">金融</text>
+    <rect x="100" y="208" width="15.6" height="14" rx="3" class="fdn"/>
+    <text x="168" y="219" class="t">2.4%</text>
+
+    <text x="94" y="242" class="t" text-anchor="end">素材</text>
+    <rect x="100" y="231" width="15" height="14" rx="3" class="fdn"/>
+    <text x="168" y="242" class="t">2.3%</text>
+
+    <text x="94" y="265" class="t" text-anchor="end">エネルギー</text>
+    <rect x="100" y="254" width="13" height="14" rx="3" class="fdn"/>
+    <text x="168" y="265" class="tup">2.0% ▲</text>
+  </svg>
+  <p class="cap">赤は「売られすぎ」判定の業種。▲は向きが上を向いている業種です。</p>
 </section>
 
 <section>
-  <figure>
-    <svg viewBox="0 0 340 300" role="img" aria-label="業種別の上昇トレンド比率。通信サービス27.6%が最高、素材2.3%が最低">
-      <line x1="100" y1="6" x2="100" y2="278" class="s-grid"/>
-      <line x1="170" y1="6" x2="170" y2="278" class="s-grid"/>
-      <line x1="240" y1="6" x2="240" y2="278" class="s-grid"/>
-      <line x1="310" y1="6" x2="310" y2="278" class="s-grid"/>
-      <text x="100" y="294" text-anchor="middle" font-size="10" class="tm">0%</text>
-      <text x="170" y="294" text-anchor="middle" font-size="10" class="tm">10%</text>
-      <text x="240" y="294" text-anchor="middle" font-size="10" class="tm">20%</text>
-      <text x="310" y="294" text-anchor="middle" font-size="10" class="tm">30%</text>
-
-      <text x="94" y="26" text-anchor="end" font-size="12" class="tx">通信サービス</text>
-      <rect x="100" y="14" width="193.2" height="16" rx="2" class="f-acc"/>
-      <text x="297.2" y="26" font-size="11" class="tx">27.6%</text>
-
-      <text x="94" y="50" text-anchor="end" font-size="12" class="tx">テクノロジー</text>
-      <rect x="100" y="38" width="124.6" height="16" rx="2" class="f-acc"/>
-      <text x="228.6" y="50" font-size="11" class="tx">17.8%</text>
-
-      <text x="94" y="74" text-anchor="end" font-size="12" class="tx">ヘルスケア</text>
-      <rect x="100" y="62" width="123.9" height="16" rx="2" class="f-acc"/>
-      <text x="227.9" y="74" font-size="11" class="tx">17.7%</text>
-
-      <text x="94" y="98" text-anchor="end" font-size="12" class="tx">生活必需品</text>
-      <rect x="100" y="86" width="78.4" height="16" rx="2" class="f-acc"/>
-      <text x="182.4" y="98" font-size="11" class="tx">11.2%</text>
-
-      <text x="94" y="122" text-anchor="end" font-size="12" class="tx">不動産</text>
-      <rect x="100" y="110" width="69.3" height="16" rx="2" class="f-acc"/>
-      <text x="173.3" y="122" font-size="11" class="tx">9.9%</text>
-
-      <text x="94" y="146" text-anchor="end" font-size="12" class="tx">一般消費財</text>
-      <rect x="100" y="134" width="66.5" height="16" rx="2" class="f-red"/>
-      <text x="170.5" y="146" font-size="11" class="tx">9.5%</text>
-
-      <text x="94" y="170" text-anchor="end" font-size="12" class="tx">資本財</text>
-      <rect x="100" y="158" width="64.4" height="16" rx="2" class="f-red"/>
-      <text x="168.4" y="170" font-size="11" class="tx">9.2%</text>
-
-      <text x="94" y="194" text-anchor="end" font-size="12" class="tx">公益事業</text>
-      <rect x="100" y="182" width="28.7" height="16" rx="2" class="f-red"/>
-      <text x="132.7" y="194" font-size="11" class="tx">4.1%</text>
-
-      <text x="94" y="218" text-anchor="end" font-size="12" class="tx">エネルギー</text>
-      <rect x="100" y="206" width="23.8" height="16" rx="2" class="f-red"/>
-      <text x="127.8" y="218" font-size="11" class="tx">3.4%</text>
-
-      <text x="94" y="242" text-anchor="end" font-size="12" class="tx">金融</text>
-      <rect x="100" y="230" width="20.3" height="16" rx="2" class="f-red"/>
-      <text x="124.3" y="242" font-size="11" class="tx">2.9%</text>
-
-      <text x="94" y="266" text-anchor="end" font-size="12" class="tx">素材</text>
-      <rect x="100" y="254" width="16.1" height="16" rx="2" class="f-red"/>
-      <text x="120.1" y="266" font-size="11" class="tx">2.3%</text>
-    </svg>
-  </figure>
-  <div class="legend"><span><span class="dot d-red"></span>ツール判定「売られすぎ」</span><span><span class="dot d-acc"></span>ツール判定「通常」</span></div>
-  <h2 style="margin-top:10px">業種別に見ても、どこも低め</h2>
-  <p>いちばん高い通信サービスでも27.6%。上昇トレンドの業種は11業種中3業種だけです。</p>
+  <h2>④ 860日の歴史で見ると、かなり低い場所</h2>
+  <svg viewBox="0 0 340 176" role="img" aria-label="2023年8月から2026年12月までの上昇トレンド比率">
+    <line x1="20" y1="20" x2="330" y2="20" class="grid"/>
+    <line x1="20" y1="46" x2="330" y2="46" class="grid"/>
+    <line x1="20" y1="72" x2="330" y2="72" class="grid"/>
+    <line x1="20" y1="98" x2="330" y2="98" class="grid"/>
+    <line x1="20" y1="124" x2="330" y2="124" class="grid"/>
+    <line x1="20" y1="150" x2="330" y2="150" class="grid"/>
+    <text x="20" y="43" class="t">40%</text>
+    <text x="20" y="69" class="t">30%</text>
+    <text x="20" y="95" class="t">20%</text>
+    <text x="20" y="147" class="t">0%</text>
+    <line x1="20" y1="53.8" x2="330" y2="53.8" class="lwarn"/>
+    <line x1="20" y1="124.8" x2="330" y2="124.8" class="ldn"/>
+    <polyline class="lup thin" points="20,104.2 23,116.7 25.3,85.5 28.4,109.2 30.4,126.1 32.2,118.8 34.2,125.8 36,113.1 38.5,133.4 40.6,132.3 42.3,113.6 44.1,103.7 45.9,91.5 49.5,97.2 51.5,82.1 53.3,68.4 55.5,61.9 58.3,100.1 60.1,113.3 61.9,85.8 63.7,82.9 65.4,82.1 67.2,82.4 69.3,73.3 71,63.7 72.8,52.8 74.6,62.1 76.4,54.1 78.1,48.9 80.4,80.8 82.2,120.4 84,133.4 85.8,110.2 87.5,86 89.3,65.8 91.1,42.9 92.4,50.2 93.6,72 94.9,81.1 96.2,101.4 97.4,111 98.7,118 100,113.1 101.2,107.6 102.5,100.3 103.8,92.8 105.1,65.2 106.3,34.8 107.6,58.5 108.9,51.2 110.1,49.4 111.4,124 112.7,105 113.9,89.2 115.2,84.2 116.5,58.7 117.7,44.2 119,60.6 120.3,91 121.6,56.1 122.8,40.5 124.1,60.3 125.4,61.6 126.6,66.3 128.4,62.6 130.2,59 132,86.8 133.7,91.5 135.5,43.1 137.3,68.4 139.1,44.2 141.6,40 143.4,91.2 145.2,96.7 147,127.9 149,133.4 151,123.2 153,103.7 155.1,65.8 156.8,69.7 158.6,77.5 160.4,87.6 162.9,118.8 164.7,123.7 166.5,136 168.3,126.3 170,116.2 171.8,127.9 173.6,146.4 175.4,126.6 177.4,128.7 179.2,116.5 181,101.9 182.7,106.6 184.5,99 186.6,108.9 188.3,111 190.1,113.3 191.9,117.2 193.9,104.2 196.7,90.7 198.5,88.9 200.3,88.6 202,92 203.8,104.8 205.6,99.8 207.4,86 209.1,76.4 211.2,73.3 213,68.9 214.7,73.6 216.5,73.8 218.3,80.8 220.1,86 221.8,90.5 223.6,89.9 225.4,78 227.2,101.1 229,78.2 230.7,109.2 232.5,80.1 234.5,67.8 236.3,65 238.1,78.2 239.9,65.5 242.2,90.7 243.9,62.1 245.7,56.4 248.3,62.9 250,68.1 251.8,57.4 253.6,64.2 255.4,76.7 257.1,76.7 258.9,109.7 260.7,117.5 262.5,119.8 264.2,124 266,89.2 269.6,50.7 271.4,69.1 273.1,87.9 274.9,84.5 276.7,99.3 278.5,89.9 280.2,95.4 282,97.5 283.8,77.2 285.6,76.4 287.3,68.1 289.1,72.5 290.9,85.3 292.7,89.9 294.5,89.7 296.2,86.8 298.3,76.2 300,74.6 301.8,86.6 303.6,109.7 305.4,107.1 307.2,115.7 308.9,111 311,116.2 313.2,99.8 315.8,105 317.6,84.5 319.6,89.7 321.4,86 322.9,101.6 324.7,120.1 326.7,110.2 328.5,101.9 330,124.3"/>
+    <text x="330" y="50" class="tw" text-anchor="end">過熱 37.0%</text>
+    <text x="290" y="138" class="tdn" text-anchor="middle">売られすぎ 9.7%</text>
+    <text x="106.3" y="29" class="t" text-anchor="middle">最高 44.3%</text>
+    <circle cx="173.9" cy="147.1" r="3" class="fdn"/>
+    <text x="180" y="146" class="t">最低 1.1%(2025年4月8日)</text>
+    <circle cx="330" cy="124.3" r="4.5" class="fdn"/>
+    <line x1="56.1" y1="150" x2="56.1" y2="155" class="grid"/>
+    <line x1="149" y1="150" x2="149" y2="155" class="grid"/>
+    <line x1="241.6" y1="150" x2="241.6" y2="155" class="grid"/>
+    <text x="56.1" y="168" class="t" text-anchor="middle">2024</text>
+    <text x="149" y="168" class="t" text-anchor="middle">2025</text>
+    <text x="241.6" y="168" class="t" text-anchor="middle">2026</text>
+  </svg>
+  <p class="cap">右端の●が今日。860日のうち、今日より低かった日は<b>67日だけ</b>(下から7.8%の位置)。</p>
+  <p class="note">ふだんの真ん中(中央値)は23.1%。</p>
 </section>
 
 <section>
-  <figure>
-    <svg viewBox="0 0 340 76" role="img" aria-label="総合スコア 100点満点中30.8点">
-      <rect x="20" y="30" width="300" height="18" rx="9" class="f-track"/>
-      <rect x="20" y="30" width="92.4" height="18" rx="9" class="f-org"/>
-      <polygon points="112.4,29 107.4,20 117.4,20" class="f-org"/>
-      <text x="112.4" y="15" text-anchor="middle" font-size="13" class="tx b">30.8点</text>
-      <text x="20" y="66" font-size="11" class="tm">0</text>
-      <text x="320" y="66" text-anchor="end" font-size="11" class="tm">100（高いほど健全）</text>
-    </svg>
-  </figure>
-  <h2>ツールの総合スコアは<span data-fact="score">30.8</span>点（100点満点）</h2>
-  <div class="reading">ツールの読み：ゾーンは「慎重（Cautious）」、投資比率の目安は「守り（Defensive）30〜60%」。</div>
-
-  <figure style="margin-top:14px">
-    <svg viewBox="0 0 340 148" role="img" aria-label="スコアの内訳5項目">
-      <text x="118" y="22" text-anchor="end" font-size="12" class="tx">市場全体の広がり</text>
-      <rect x="125" y="12" width="130" height="12" rx="6" class="f-track"/>
-      <rect x="125" y="12" width="7.8" height="12" rx="3" class="f-red"/>
-      <text x="137.8" y="22" font-size="11" class="tx b">6</text>
-      <text x="336" y="22" text-anchor="end" font-size="10" class="tm">重み30%</text>
-
-      <text x="118" y="50" text-anchor="end" font-size="12" class="tx">業種の参加度</text>
-      <rect x="125" y="40" width="130" height="12" rx="6" class="f-track"/>
-      <rect x="125" y="40" width="57.2" height="12" rx="3" class="f-acc"/>
-      <text x="187.2" y="50" font-size="11" class="tx b">44</text>
-      <text x="336" y="50" text-anchor="end" font-size="10" class="tm">重み25%</text>
-
-      <text x="118" y="78" text-anchor="end" font-size="12" class="tx">業種の入れ替わり</text>
-      <rect x="125" y="68" width="130" height="12" rx="6" class="f-track"/>
-      <rect x="125" y="68" width="75.4" height="12" rx="3" class="f-acc"/>
-      <text x="205.4" y="78" font-size="11" class="tx b">58</text>
-      <text x="336" y="78" text-anchor="end" font-size="10" class="tm">重み15%</text>
-
-      <text x="118" y="106" text-anchor="end" font-size="12" class="tx">勢い</text>
-      <rect x="125" y="96" width="130" height="12" rx="6" class="f-track"/>
-      <rect x="125" y="96" width="74.1" height="12" rx="3" class="f-acc"/>
-      <text x="204.1" y="106" font-size="11" class="tx b">57</text>
-      <text x="336" y="106" text-anchor="end" font-size="10" class="tm">重み20%</text>
-
-      <text x="118" y="134" text-anchor="end" font-size="12" class="tx">歴史と比べた位置</text>
-      <rect x="125" y="124" width="130" height="12" rx="6" class="f-track"/>
-      <rect x="125" y="124" width="11.7" height="12" rx="3" class="f-red"/>
-      <text x="141.7" y="134" font-size="11" class="tx b">9</text>
-      <text x="336" y="134" text-anchor="end" font-size="10" class="tm">重み10%</text>
-    </svg>
-  </figure>
-  <p class="note">足を引っぱっているのは「市場全体の広がり」と「歴史と比べた位置」。</p>
+  <h2>⑤ ツールの総合スコアは <span data-fact="score">29.8</span> 点</h2>
+  <svg viewBox="0 0 340 64" role="img" aria-label="総合スコア 100点満点中29.8点">
+    <rect x="20" y="26" width="300" height="14" rx="7" class="trk"/>
+    <rect x="20" y="26" width="89.4" height="14" rx="7" class="fdn"/>
+    <circle cx="109.4" cy="33" r="7" class="fbg" stroke="currentColor" stroke-width="2"/>
+    <text x="109.4" y="16" class="tb" text-anchor="middle">29.8</text>
+    <text x="20" y="58" class="t">0 不健康</text>
+    <text x="320" y="58" class="t" text-anchor="end">健康 100</text>
+  </svg>
+  <p class="cap">このツールの判定は <span class="zone">慎重ゾーン(下側)</span>。<br>ツールが示す投資比率の目安は「守り寄り 30〜60%」です。</p>
+  <ul class="comp" aria-label="スコアの内訳">
+    <li><div class="row"><span>市場全体の広がり</span><span>5点 <span class="w">比重30%</span></span></div><div class="bar"><i class="low" style="width:5%"></i></div></li>
+    <li><div class="row"><span>業種の参加度</span><span>43点 <span class="w">比重25%</span></span></div><div class="bar"><i style="width:43%"></i></div></li>
+    <li><div class="row"><span>勢い</span><span>56点 <span class="w">比重20%</span></span></div><div class="bar"><i style="width:56%"></i></div></li>
+    <li><div class="row"><span>業種の入れ替わり</span><span>57点 <span class="w">比重15%</span></span></div><div class="bar"><i style="width:57%"></i></div></li>
+    <li><div class="row"><span>過去との比較</span><span>8点 <span class="w">比重10%</span></span></div><div class="bar"><i class="low" style="width:8%"></i></div></li>
+  </ul>
+  <p class="note">「全体の広がり」と「過去との比較」の低さが、総合点を押し下げています。</p>
 </section>
 
 <section>
-  <figure>
-    <svg viewBox="0 0 340 240" role="img" aria-label="過去の売られすぎ局面の底と20日後の比率">
-      <line x1="30" y1="180" x2="332" y2="180" class="s-grid"/>
-      <line x1="30" y1="100" x2="332" y2="100" class="s-grid"/>
-      <line x1="30" y1="20" x2="332" y2="20" class="s-grid"/>
-      <text x="26" y="184" text-anchor="end" font-size="10" class="tm">0%</text>
-      <text x="26" y="104" text-anchor="end" font-size="10" class="tm">25%</text>
-      <text x="26" y="24" text-anchor="end" font-size="10" class="tm">50%</text>
-      <line x1="30" y1="148.96" x2="332" y2="148.96" class="s-red" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <h2>⑥ 過去に「売られすぎ」まで落ちたとき</h2>
+  <svg viewBox="0 0 340 254" role="img" aria-label="過去の売られすぎ局面の底と20日後の比率">
+    <circle cx="110" cy="12" r="4" class="fdn"/>
+    <text x="118" y="16" class="t">底</text>
+    <circle cx="160" cy="12" r="4" class="fup"/>
+    <text x="168" y="16" class="t">20日後</text>
+    <line x1="105" y1="30" x2="105" y2="232" class="grid"/>
+    <line x1="155" y1="30" x2="155" y2="232" class="grid"/>
+    <line x1="205" y1="30" x2="205" y2="232" class="grid"/>
+    <line x1="255" y1="30" x2="255" y2="232" class="grid"/>
+    <line x1="305" y1="30" x2="305" y2="232" class="grid"/>
 
-      <circle cx="50" cy="149.92" r="5" class="f-red"/>
-      <circle cx="50" cy="149.92" r="2.5" class="f-acc"/>
-      <text x="50" y="140" text-anchor="middle" font-size="11" class="tx">9.4</text>
+    <text x="0" y="48" class="t">2023年8月</text>
+    <circle cx="152" cy="44" r="4.5" class="fup"/>
+    <circle cx="152" cy="44" r="2.5" class="fdn"/>
+    <text x="152" y="35" class="t" text-anchor="middle">9.4% → 9.4%</text>
 
-      <line x1="95" y1="166.24" x2="95" y2="123.36" class="s-muted" stroke-width="2"/>
-      <circle cx="95" cy="166.24" r="5" class="f-red"/>
-      <circle cx="95" cy="123.36" r="5" class="f-acc"/>
-      <text x="95" y="114" text-anchor="middle" font-size="11" class="tx">17.7</text>
+    <text x="0" y="78" class="t">2023年9〜10月</text>
+    <line x1="126.5" y1="74" x2="193.5" y2="74" class="lsoft"/>
+    <circle cx="126.5" cy="74" r="4" class="fdn"/>
+    <circle cx="193.5" cy="74" r="4" class="fup"/>
+    <text x="126.5" y="65" class="tdn" text-anchor="middle">4.3</text>
+    <text x="193.5" y="65" class="tup" text-anchor="middle">17.7</text>
 
-      <line x1="140" y1="163.36" x2="140" y2="49.76" class="s-muted" stroke-width="2"/>
-      <circle cx="140" cy="163.36" r="5" class="f-red"/>
-      <circle cx="140" cy="49.76" r="5" class="f-acc"/>
-      <text x="140" y="40" text-anchor="middle" font-size="11" class="tx">40.7</text>
+    <text x="0" y="108" class="t">2024年4月</text>
+    <line x1="131" y1="104" x2="308.5" y2="104" class="lsoft"/>
+    <circle cx="131" cy="104" r="4" class="fdn"/>
+    <circle cx="308.5" cy="104" r="4" class="fup"/>
+    <text x="131" y="95" class="tdn" text-anchor="middle">5.2</text>
+    <text x="308.5" y="95" class="tup" text-anchor="middle">40.7</text>
 
-      <line x1="185" y1="159.52" x2="185" y2="81.12" class="s-muted" stroke-width="2"/>
-      <circle cx="185" cy="159.52" r="5" class="f-red"/>
-      <circle cx="185" cy="81.12" r="5" class="f-acc"/>
-      <text x="185" y="72" text-anchor="middle" font-size="11" class="tx">30.9</text>
+    <text x="0" y="138" class="t">2024年12月〜</text>
+    <line x1="137" y1="134" x2="259.5" y2="134" class="lsoft"/>
+    <circle cx="137" cy="134" r="4" class="fdn"/>
+    <circle cx="259.5" cy="134" r="4" class="fup"/>
+    <text x="137" y="125" class="tdn" text-anchor="middle">6.4</text>
+    <text x="259.5" y="125" class="tup" text-anchor="middle">30.9</text>
 
-      <line x1="230" y1="176.48" x2="230" y2="123.04" class="s-muted" stroke-width="2"/>
-      <circle cx="230" cy="176.48" r="5" class="f-red"/>
-      <circle cx="230" cy="123.04" r="5" class="f-acc"/>
-      <text x="230" y="114" text-anchor="middle" font-size="11" class="tx">17.8</text>
+    <text x="0" y="168" class="t">2025年3〜4月</text>
+    <line x1="110.5" y1="164" x2="194" y2="164" class="lsoft"/>
+    <circle cx="110.5" cy="164" r="4" class="fdn"/>
+    <circle cx="194" cy="164" r="4" class="fup"/>
+    <text x="110.5" y="155" class="tdn" text-anchor="middle">1.1</text>
+    <text x="194" y="155" class="tup" text-anchor="middle">17.8</text>
 
-      <line x1="275" y1="151.84" x2="275" y2="80.48" class="s-muted" stroke-width="2"/>
-      <circle cx="275" cy="151.84" r="5" class="f-red"/>
-      <circle cx="275" cy="80.48" r="5" class="f-acc"/>
-      <text x="275" y="71" text-anchor="middle" font-size="11" class="tx">31.1</text>
+    <text x="0" y="198" class="t">2026年3月</text>
+    <line x1="149" y1="194" x2="260.5" y2="194" class="lsoft"/>
+    <circle cx="149" cy="194" r="4" class="fdn"/>
+    <circle cx="260.5" cy="194" r="4" class="fup"/>
+    <text x="149" y="185" class="tdn" text-anchor="middle">8.8</text>
+    <text x="260.5" y="185" class="tup" text-anchor="middle">31.1</text>
 
-      <circle cx="320" cy="157.92" r="5" class="f-red"/>
-      <text x="320" y="132" text-anchor="middle" font-size="16" class="tm b">?</text>
+    <text x="0" y="228" class="tb">2026年11月</text>
+    <circle cx="139.5" cy="224" r="4" class="fdn"/>
+    <text x="139.5" y="215" class="tdn" text-anchor="middle">6.9</text>
+    <text x="160" y="228" class="t">20日後はまだ</text>
 
-      <text x="50" y="200" text-anchor="middle" font-size="10" class="f-red">9.4</text>
-      <text x="95" y="200" text-anchor="middle" font-size="10" class="f-red">4.3</text>
-      <text x="140" y="200" text-anchor="middle" font-size="10" class="f-red">5.2</text>
-      <text x="185" y="200" text-anchor="middle" font-size="10" class="f-red">6.4</text>
-      <text x="230" y="200" text-anchor="middle" font-size="10" class="f-red">1.1</text>
-      <text x="275" y="200" text-anchor="middle" font-size="10" class="f-red">8.8</text>
-      <text x="320" y="200" text-anchor="middle" font-size="10" class="f-red">6.9</text>
-
-      <text x="50" y="216" text-anchor="middle" font-size="10" class="tm">23/8</text>
-      <text x="95" y="216" text-anchor="middle" font-size="10" class="tm">23/10</text>
-      <text x="140" y="216" text-anchor="middle" font-size="10" class="tm">24/4</text>
-      <text x="185" y="216" text-anchor="middle" font-size="10" class="tm">24/12</text>
-      <text x="230" y="216" text-anchor="middle" font-size="10" class="tm">25/4</text>
-      <text x="275" y="216" text-anchor="middle" font-size="10" class="tm">26/3</text>
-      <text x="320" y="216" text-anchor="middle" font-size="10" class="tm">26/11</text>
-      <text x="320" y="231" text-anchor="middle" font-size="10" class="tm">今回</text>
-    </svg>
-  </figure>
-  <div class="legend"><span><span class="dot d-red"></span>底（%）</span><span><span class="dot d-acc"></span>底から20日後（%）</span><span>点線＝売られすぎ 9.7%</span></div>
-  <h2 style="margin-top:10px">過去の「売られすぎ」のその後</h2>
-  <p>大きく戻った回も、横ばいだった回もありました。ただし、たった数回の例です。次も同じになるとは限りません。</p>
+    <text x="105" y="248" class="t" text-anchor="middle">0%</text>
+    <text x="155" y="248" class="t" text-anchor="middle">10%</text>
+    <text x="205" y="248" class="t" text-anchor="middle">20%</text>
+    <text x="255" y="248" class="t" text-anchor="middle">30%</text>
+    <text x="305" y="248" class="t" text-anchor="middle">40%</text>
+  </svg>
+  <p class="cap">戻ったこともあれば、ほぼ横ばいだったこともあります。</p>
+  <p class="note">ただし過去の数回は、次も同じになることを約束しません。</p>
 </section>
 
-<p class="sowhat">指数の上げ下げだけでは見えない「どれだけ多くの株が一緒に上っているか」。それを映す体温計が、この比率です。</p>
-<p class="disclaimer">※このページは学習用の解説であり、投資助言ではありません。</p>
+<p class="sowhat">指数の上げ下げだけでは見えない「上がっている株の少なさ」が、この1本の数字でわかります。</p>
+<p class="disc">このページは学習用の解説であり、投資助言ではありません。</p>
 
 </main>
 <p id="explainer-skill" style="font:13px/1.6 system-ui,sans-serif;padding:8px 16px 24px;text-align:center;opacity:.85">このデータを AI で分析してみたい方へ。 <a href="https://tradermonty.github.io/claude-trading-skills/ja/skills/uptrend-analyzer/" target="_blank" rel="noopener" style="color:inherit;font-weight:600">Claude 向け Uptrend Analyzer スキルの紹介と使い方 →</a></p></body>
