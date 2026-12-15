@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "session_date": "2026-12-14",
+  "session_date": "2026-12-15",
   "scope": "all",
   "dry_run": false,
-  "generated_at": "2026-12-14T22:06:50.327184+00:00",
+  "generated_at": "2026-12-15T22:06:38.548829+00:00",
   "aborted": null,
   "coverage": {
     "expected": 161,
@@ -18,68 +18,68 @@
   "worksheets": {
     "all": {
       "outcome": "persisted",
-      "count": 267,
-      "total": 2699,
+      "count": 222,
+      "total": 2689,
       "stored": true
     },
     "sec_basicmaterials": {
       "outcome": "persisted",
-      "count": 3,
+      "count": 2,
       "total": 128,
       "stored": true
     },
     "sec_communicationservices": {
       "outcome": "persisted",
-      "count": 29,
+      "count": 25,
       "total": 103,
       "stored": true
     },
     "sec_consumercyclical": {
       "outcome": "persisted",
-      "count": 21,
-      "total": 271,
+      "count": 12,
+      "total": 267,
       "stored": true
     },
     "sec_consumerdefensive": {
       "outcome": "persisted",
-      "count": 14,
-      "total": 116,
+      "count": 8,
+      "total": 117,
       "stored": true
     },
     "sec_energy": {
       "outcome": "persisted",
-      "count": 3,
-      "total": 148,
+      "count": 1,
+      "total": 146,
       "stored": true
     },
     "sec_financial": {
       "outcome": "persisted",
-      "count": 14,
-      "total": 591,
+      "count": 9,
+      "total": 586,
       "stored": true
     },
     "sec_healthcare": {
       "outcome": "persisted",
-      "count": 82,
-      "total": 394,
+      "count": 81,
+      "total": 395,
       "stored": true
     },
     "sec_industrials": {
       "outcome": "persisted",
-      "count": 33,
-      "total": 367,
+      "count": 21,
+      "total": 365,
       "stored": true
     },
     "sec_realestate": {
       "outcome": "persisted",
-      "count": 7,
+      "count": 6,
       "total": 132,
       "stored": true
     },
     "sec_technology": {
       "outcome": "persisted",
-      "count": 58,
-      "total": 375,
+      "count": 54,
+      "total": 376,
       "stored": true
     },
     "sec_utilities": {
@@ -96,7 +96,7 @@
     },
     "ind_aerospacedefense": {
       "outcome": "persisted",
-      "count": 8,
+      "count": 5,
       "total": 56,
       "stored": true
     },
@@ -133,18 +133,18 @@
     "ind_apparelretail": {
       "outcome": "persisted",
       "count": 1,
-      "total": 18,
+      "total": 17,
       "stored": true
     },
     "ind_assetmanagement": {
       "outcome": "persisted",
       "count": 0,
-      "total": 63,
+      "total": 62,
       "stored": true
     },
     "ind_automanufacturers": {
       "outcome": "persisted",
-      "count": 1,
+      "count": 0,
       "total": 9,
       "stored": true
     },
@@ -156,7 +156,7 @@
     },
     "ind_autotruckdealerships": {
       "outcome": "persisted",
-      "count": 1,
+      "count": 0,
       "total": 12,
       "stored": true
     },
@@ -174,7 +174,7 @@
     },
     "ind_beveragesbrewers": {
       "outcome": "persisted",
-      "count": 1,
+      "count": 0,
       "total": 5,
       "stored": true
     },
@@ -192,8 +192,8 @@
     },
     "ind_biotechnology": {
       "outcome": "persisted",
-      "count": 38,
-      "total": 179,
+      "count": 37,
+      "total": 180,
       "stored": true
     },
     "ind_broadcasting": {
@@ -210,7 +210,7 @@
     },
     "ind_buildingproductsequipment": {
       "outcome": "persisted",
-      "count": 1,
+      "count": 0,
       "total": 23,
       "stored": true
     },
@@ -222,8 +222,8 @@
     },
     "ind_capitalmarkets": {
       "outcome": "persisted",
-      "count": 2,
-      "total": 36,
+      "count": 1,
+      "total": 35,
       "stored": true
     },
     "ind_chemicals": {
@@ -235,13 +235,13 @@
     "ind_closedendfunddebt": {
       "outcome": "persisted",
       "count": 0,
-      "total": 47,
+      "total": 46,
       "stored": true
     },
     "ind_closedendfundequity": {
       "outcome": "persisted",
       "count": 0,
-      "total": 42,
+      "total": 41,
       "stored": true
     },
     "ind_closedendfundforeign": {
@@ -258,13 +258,13 @@
     },
     "ind_communicationequipment": {
       "outcome": "persisted",
-      "count": 4,
+      "count": 3,
       "total": 20,
       "stored": true
     },
     "ind_computerhardware": {
       "outcome": "persisted",
-      "count": 0,
+      "count": 1,
       "total": 15,
       "stored": true
     },
@@ -276,19 +276,19 @@
     },
     "ind_conglomerates": {
       "outcome": "persisted",
-      "count": 1,
+      "count": 0,
       "total": 11,
       "stored": true
     },
     "ind_consultingservices": {
       "outcome": "persisted",
-      "count": 6,
+      "count": 3,
       "total": 9,
       "stored": true
     },
     "ind_consumerelectronics": {
       "outcome": "persisted",
-      "count": 1,
+      "count": 0,
       "total": 4,
       "stored": true
     },
@@ -300,8 +300,8 @@
     },
     "ind_creditservices": {
       "outcome": "persisted",
-      "count": 1,
-      "total": 28,
+      "count": 0,
+      "total": 27,
       "stored": true
     },
     "ind_departmentstores": {
@@ -313,30 +313,30 @@
     "ind_diagnosticsresearch": {
       "outcome": "persisted",
       "count": 6,
-      "total": 28,
+      "total": 29,
       "stored": true
     },
     "ind_discountstores": {
       "outcome": "persisted",
-      "count": 4,
+      "count": 2,
       "total": 9,
       "stored": true
     },
     "ind_drugmanufacturersgeneral": {
       "outcome": "persisted",
-      "count": 4,
+      "count": 3,
       "total": 15,
       "stored": true
     },
     "ind_drugmanufacturersspecialtygeneric": {
       "outcome": "persisted",
-      "count": 6,
+      "count": 8,
       "total": 27,
       "stored": true
     },
     "ind_educationtrainingservices": {
       "outcome": "persisted",
-      "count": 1,
+      "count": 0,
       "total": 13,
       "stored": true
     },
@@ -354,7 +354,7 @@
     },
     "ind_electronicgamingmultimedia": {
       "outcome": "persisted",
-      "count": 3,
+      "count": 2,
       "total": 5,
       "stored": true
     },
@@ -372,7 +372,7 @@
     },
     "ind_entertainment": {
       "outcome": "persisted",
-      "count": 14,
+      "count": 13,
       "total": 26,
       "stored": true
     },
@@ -386,7 +386,7 @@
     "ind_farmheavyconstructionmachinery": {
       "outcome": "persisted",
       "count": 0,
-      "total": 16,
+      "total": 15,
       "stored": true
     },
     "ind_farmproducts": {
@@ -409,7 +409,7 @@
     },
     "ind_fooddistribution": {
       "outcome": "persisted",
-      "count": 4,
+      "count": 3,
       "total": 7,
       "stored": true
     },
@@ -421,7 +421,7 @@
     },
     "ind_furnishingsfixturesappliances": {
       "outcome": "persisted",
-      "count": 2,
+      "count": 1,
       "total": 10,
       "stored": true
     },
@@ -445,13 +445,13 @@
     },
     "ind_healthcareplans": {
       "outcome": "persisted",
-      "count": 0,
+      "count": 1,
       "total": 9,
       "stored": true
     },
     "ind_healthinformationservices": {
       "outcome": "persisted",
-      "count": 2,
+      "count": 3,
       "total": 19,
       "stored": true
     },
@@ -475,7 +475,7 @@
     },
     "ind_informationtechnologyservices": {
       "outcome": "persisted",
-      "count": 8,
+      "count": 5,
       "total": 35,
       "stored": true
     },
@@ -488,7 +488,7 @@
     },
     "ind_insurancebrokers": {
       "outcome": "persisted",
-      "count": 3,
+      "count": 2,
       "total": 15,
       "stored": true
     },
@@ -506,7 +506,7 @@
     },
     "ind_insurancepropertycasualty": {
       "outcome": "persisted",
-      "count": 4,
+      "count": 2,
       "total": 36,
       "stored": true
     },
@@ -530,7 +530,7 @@
     },
     "ind_internetcontentinformation": {
       "outcome": "persisted",
-      "count": 5,
+      "count": 2,
       "total": 23,
       "stored": true
     },
@@ -548,7 +548,7 @@
     },
     "ind_lodging": {
       "outcome": "persisted",
-      "count": 3,
+      "count": 1,
       "total": 9,
       "stored": true
     },
@@ -572,8 +572,8 @@
     },
     "ind_medicalcarefacilities": {
       "outcome": "persisted",
-      "count": 5,
-      "total": 30,
+      "count": 3,
+      "total": 29,
       "stored": true
     },
     "ind_medicaldevices": {
@@ -584,7 +584,7 @@
     },
     "ind_medicaldistribution": {
       "outcome": "persisted",
-      "count": 1,
+      "count": 0,
       "total": 4,
       "stored": true
     },
@@ -597,13 +597,13 @@
     "ind_metalfabrication": {
       "outcome": "persisted",
       "count": 1,
-      "total": 10,
+      "total": 9,
       "stored": true
     },
     "ind_mortgagefinance": {
       "outcome": "persisted",
       "count": 0,
-      "total": 5,
+      "total": 6,
       "stored": true
     },
     "ind_oilgasdrilling": {
@@ -615,13 +615,13 @@
     "ind_oilgasep": {
       "outcome": "persisted",
       "count": 0,
-      "total": 38,
+      "total": 37,
       "stored": true
     },
     "ind_oilgasequipmentservices": {
       "outcome": "persisted",
       "count": 0,
-      "total": 28,
+      "total": 27,
       "stored": true
     },
     "ind_oilgasintegrated": {
@@ -632,7 +632,7 @@
     },
     "ind_oilgasmidstream": {
       "outcome": "persisted",
-      "count": 3,
+      "count": 1,
       "total": 43,
       "stored": true
     },
@@ -656,13 +656,13 @@
     },
     "ind_packagedfoods": {
       "outcome": "persisted",
-      "count": 3,
-      "total": 31,
+      "count": 2,
+      "total": 32,
       "stored": true
     },
     "ind_packagingcontainers": {
       "outcome": "persisted",
-      "count": 1,
+      "count": 0,
       "total": 15,
       "stored": true
     },
@@ -730,7 +730,7 @@
     "ind_reitdiversified": {
       "outcome": "persisted",
       "count": 1,
-      "total": 8,
+      "total": 9,
       "stored": true
     },
     "ind_reithealthcarefacilities": {
@@ -741,7 +741,7 @@
     },
     "ind_reithotelmotel": {
       "outcome": "persisted",
-      "count": 1,
+      "count": 0,
       "total": 10,
       "stored": true
     },
@@ -754,7 +754,7 @@
     "ind_reitmortgage": {
       "outcome": "persisted",
       "count": 0,
-      "total": 6,
+      "total": 5,
       "stored": true
     },
     "ind_reitoffice": {
@@ -789,7 +789,7 @@
     },
     "ind_residentialconstruction": {
       "outcome": "persisted",
-      "count": 1,
+      "count": 0,
       "total": 13,
       "stored": true
     },
@@ -801,8 +801,8 @@
     },
     "ind_restaurants": {
       "outcome": "persisted",
-      "count": 6,
-      "total": 29,
+      "count": 5,
+      "total": 27,
       "stored": true
     },
     "ind_scientifictechnicalinstruments": {
@@ -813,7 +813,7 @@
     },
     "ind_securityprotectionservices": {
       "outcome": "persisted",
-      "count": 3,
+      "count": 2,
       "total": 8,
       "stored": true
     },
@@ -832,7 +832,7 @@
     "ind_shellcompanies": {
       "outcome": "persisted",
       "count": 1,
-      "total": 56,
+      "total": 55,
       "stored": true
     },
     "ind_silver": {
@@ -843,14 +843,14 @@
     },
     "ind_softwareapplication": {
       "outcome": "persisted",
-      "count": 15,
-      "total": 97,
+      "count": 13,
+      "total": 96,
       "stored": true
     },
     "ind_softwareinfrastructure": {
       "outcome": "persisted",
-      "count": 25,
-      "total": 77,
+      "count": 27,
+      "total": 79,
       "stored": true
     },
     "ind_solar": {
@@ -861,26 +861,26 @@
     },
     "ind_specialtybusinessservices": {
       "outcome": "persisted",
-      "count": 3,
+      "count": 2,
       "total": 20,
       "stored": true
     },
     "ind_specialtychemicals": {
       "outcome": "persisted",
-      "count": 2,
+      "count": 1,
       "total": 36,
       "stored": true
     },
     "ind_specialtyindustrialmachinery": {
       "outcome": "persisted",
-      "count": 1,
+      "count": 0,
       "total": 46,
       "stored": true
     },
     "ind_specialtyretail": {
       "outcome": "persisted",
       "count": 1,
-      "total": 19,
+      "total": 18,
       "stored": true
     },
     "ind_staffingemploymentservices": {
@@ -897,7 +897,7 @@
     },
     "ind_telecomservices": {
       "outcome": "persisted",
-      "count": 3,
+      "count": 4,
       "total": 31,
       "stored": true
     },
@@ -927,13 +927,13 @@
     },
     "ind_travelservices": {
       "outcome": "persisted",
-      "count": 2,
+      "count": 1,
       "total": 12,
       "stored": true
     },
     "ind_trucking": {
       "outcome": "persisted",
-      "count": 1,
+      "count": 0,
       "total": 11,
       "stored": true
     },
@@ -951,7 +951,7 @@
     },
     "ind_utilitiesindependentpowerproducers": {
       "outcome": "persisted",
-      "count": 0,
+      "count": 1,
       "total": 6,
       "stored": true
     },
@@ -969,7 +969,7 @@
     },
     "ind_utilitiesregulatedwater": {
       "outcome": "persisted",
-      "count": 3,
+      "count": 2,
       "total": 8,
       "stored": true
     },
