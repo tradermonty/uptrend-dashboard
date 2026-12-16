@@ -1,148 +1,148 @@
 Industry,Ratio,10MA,Trend,Slope,Status,As Of,Stale
-Broadcasting,0.5,0.1,Up,0.05,Overbought,2026-12-15,False
-Entertainment,0.5,0.5192307692307692,Down,-0.0038461538461538325,Overbought,2026-12-15,False
-Food Distribution,0.42857142857142855,0.48571428571428565,Up,0.028571428571428525,Overbought,2026-12-15,False
-Electronic Gaming & Multimedia,0.4,0.5,Down,0.0,Overbought,2026-12-15,False
-Software - Infrastructure,0.34177215189873417,0.421472694101206,Up,0.0024698981167026735,Normal,2026-12-15,False
-Consulting Services,0.3333333333333333,0.6383333333333333,Up,0.011111111111111072,Normal,2026-12-15,False
-Drug Manufacturers - Specialty & Generic,0.2962962962962963,0.3903133903133903,Down,-0.016524216524216595,Normal,2026-12-15,False
-Medical Devices,0.2830188679245283,0.29712854662910154,Down,-0.0005442670537010308,Normal,2026-12-15,False
-Financial Conglomerates,0.25,0.15,Up,0.024999999999999994,Normal,2026-12-15,False
-Utilities - Regulated Water,0.25,0.25,Up,0.024999999999999994,Normal,2026-12-15,False
-Security & Protection Services,0.25,0.4875,Down,-0.024999999999999967,Normal,2026-12-15,False
-Advertising Agencies,0.25,0.33461538461538465,Down,-0.013461538461538414,Normal,2026-12-15,False
-Discount Stores,0.2222222222222222,0.4666666666666667,Down,-0.033333333333333326,Normal,2026-12-15,False
-Diagnostics & Research,0.20689655172413793,0.35763546798029555,Down,-0.0034482758620689724,Normal,2026-12-15,False
-Biotechnology,0.20555555555555555,0.23674866972232453,Down,-0.006040189125295525,Normal,2026-12-15,False
-Drug Manufacturers - General,0.2,0.3,Down,-0.00666666666666671,Normal,2026-12-15,False
-REIT - Healthcare Facilities,0.2,0.19857142857142857,Up,0.01999999999999999,Normal,2026-12-15,False
-Restaurants,0.18518518518518517,0.25300127713920817,Down,-0.008148148148148182,Normal,2026-12-15,False
-Resorts & Casinos,0.18181818181818182,0.1181818181818182,Up,0.009090909090909108,Normal,2026-12-15,False
-Medical Instruments & Supplies,0.16666666666666666,0.19,Up,0.003333333333333327,Normal,2026-12-15,False
-Utilities - Independent Power Producers,0.16666666666666666,0.07857142857142857,Up,0.016666666666666663,Normal,2026-12-15,False
-Airlines,0.16666666666666666,0.1318181818181818,Down,-0.010606060606060591,Normal,2026-12-15,False
-Health Information Services,0.15789473684210525,0.1763157894736842,Up,0.005789473684210511,Normal,2026-12-15,False
-Communication Equipment,0.15,0.20880952380952383,Up,0.005909090909090975,Normal,2026-12-15,False
-Information Technology Services,0.14285714285714285,0.3134813384813385,Down,-0.018146718146718088,Normal,2026-12-15,False
-Electronics & Computer Distribution,0.14285714285714285,0.2285714285714285,Down,-0.014285714285714318,Normal,2026-12-15,False
-Software - Application,0.13541666666666666,0.29285162401417925,Down,-0.019111394557823125,Normal,2026-12-15,False
-Insurance - Brokers,0.13333333333333333,0.4333333333333333,Down,-0.033333333333333326,Normal,2026-12-15,False
-Telecom Services,0.12903225806451613,0.12207355816226784,Up,0.0032258064516128976,Normal,2026-12-15,False
-Rental & Leasing Services,0.125,0.22205882352941178,Down,-0.0051470588235293935,Normal,2026-12-15,False
-Lodging,0.1111111111111111,0.5222222222222223,Down,-0.05555555555555547,Normal,2026-12-15,False
-REIT - Diversified,0.1111111111111111,0.061111111111111116,Up,0.011111111111111106,Normal,2026-12-15,False
-Metal Fabrication,0.1111111111111111,0.10838383838383839,Up,0.0020202020202020193,Normal,2026-12-15,False
-Building Materials,0.1111111111111111,0.08984848484848484,Up,0.0020202020202020055,Normal,2026-12-15,False
-Healthcare Plans,0.1111111111111111,0.18888888888888888,Down,0.0,Normal,2026-12-15,False
-Medical Care Facilities,0.10344827586206896,0.16057471264367817,Up,0.0034482758620689724,Normal,2026-12-15,False
-"Furnishings, Fixtures & Appliances",0.1,0.1790909090909091,Up,0.0009090909090909149,Normal,2026-12-15,False
-Specialty Business Services,0.1,0.19106060606060607,Down,-0.004285714285714254,Normal,2026-12-15,False
-Aerospace & Defense,0.08928571428571429,0.11221804511278195,Down,0.0,Oversold,2026-12-15,False
-Internet Content & Information,0.08695652173913043,0.17509881422924903,Down,-0.008695652173913021,Oversold,2026-12-15,False
-Travel Services,0.08333333333333333,0.29166666666666663,Down,-0.025000000000000022,Oversold,2026-12-15,False
-Integrated Freight & Logistics,0.07692307692307693,0.19560439560439563,Down,-0.015384615384615358,Oversold,2026-12-15,False
-Real Estate Services,0.07692307692307693,0.17032967032967034,Down,-0.007692307692307693,Oversold,2026-12-15,False
-Engineering & Construction,0.07407407407407407,0.06970899470899469,Down,0.0,Oversold,2026-12-15,False
-Household & Personal Products,0.07142857142857142,0.24285714285714283,Down,-0.035714285714285754,Oversold,2026-12-15,False
-REIT - Residential,0.06666666666666667,0.06666666666666667,Down,0.0,Oversold,2026-12-15,False
-Computer Hardware,0.06666666666666667,0.15523809523809523,Down,-0.016410256410256396,Oversold,2026-12-15,False
-Marine Shipping,0.06666666666666667,0.35333333333333333,Down,0.0,Oversold,2026-12-15,False
-Packaged Foods,0.0625,0.1047569504341326,Down,-0.005871212121212124,Oversold,2026-12-15,False
-Scientific & Technical Instruments,0.058823529411764705,0.20588235294117646,Down,-0.02352941176470591,Oversold,2026-12-15,False
-Apparel Retail,0.058823529411764705,0.06150670794633641,Down,-0.009907120743034063,Oversold,2026-12-15,False
-Insurance - Property & Casualty,0.05555555555555555,0.15325710325710326,Down,-0.01495726495726496,Oversold,2026-12-15,False
-Specialty Retail,0.05555555555555555,0.1408187134502924,Down,-0.00944444444444445,Oversold,2026-12-15,False
-Semiconductors,0.041666666666666664,0.044193262411347516,Up,0.0020390070921985776,Oversold,2026-12-15,False
-Electronic Components,0.04,0.05461538461538461,Down,-0.007538461538461549,Oversold,2026-12-15,False
-Capital Markets,0.02857142857142857,0.10436654699812595,Down,-0.010300751879699241,Oversold,2026-12-15,False
-Specialty Chemicals,0.027777777777777776,0.09724988146040778,Down,-0.01343843843843845,Oversold,2026-12-15,False
-Oil & Gas Midstream,0.023255813953488372,0.2534883720930232,Down,-0.0023255813953488857,Oversold,2026-12-15,False
-Shell Companies,0.01818181818181818,0.017840641003804218,Down,-3.3670033670031574e-05,Oversold,2026-12-15,False
-Banks - Regional,0.0106951871657754,0.015662153872805756,Down,-0.0016042780748663117,Oversold,2026-12-15,False
-Aluminum,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Apparel Manufacturing,0.0,0.14545454545454548,Down,-0.033333333333333326,Oversold,2026-12-15,False
-Agricultural Inputs,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Airports & Air Services,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Asset Management,0.0,0.06541122124144512,Down,-0.01492537313432836,Oversold,2026-12-15,False
-Auto Manufacturers,0.0,0.04444444444444444,Down,0.0,Oversold,2026-12-15,False
-Auto Parts,0.0,0.04074074074074074,Down,-0.0111111111111111,Oversold,2026-12-15,False
-Beverages - Non-Alcoholic,0.0,0.1909090909090909,Down,-0.018181818181818188,Oversold,2026-12-15,False
-Beverages - Wineries & Distilleries,0.0,0.175,Down,-0.025000000000000022,Oversold,2026-12-15,False
-Banks - Diversified,0.0,0.004999999999999995,Down,-0.005,Oversold,2026-12-15,False
-Beverages - Brewers,0.0,0.07999999999999999,Down,0.0,Oversold,2026-12-15,False
-Auto & Truck Dealerships,0.0,0.08333333333333333,Down,-0.008333333333333331,Oversold,2026-12-15,False
-Farm Products,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Building Products & Equipment,0.0,0.08931159420289855,Down,-0.02083333333333333,Oversold,2026-12-15,False
-Business Equipment & Supplies,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Closed-End Fund - Foreign,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Farm & Heavy Construction Machinery,0.0,0.1,Down,-0.01874999999999999,Oversold,2026-12-15,False
-Education & Training Services,0.0,0.06153846153846154,Down,0.0,Oversold,2026-12-15,False
-Electrical Equipment & Parts,0.0,0.0761904761904762,Down,-0.006666666666666668,Oversold,2026-12-15,False
-Credit Services,0.0,0.1,Down,-0.021428571428571408,Oversold,2026-12-15,False
-Department Stores,0.0,0.13333333333333333,Down,-0.06666666666666668,Oversold,2026-12-15,False
-Copper,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Chemicals,0.0,0.012499999999999989,Down,0.0,Oversold,2026-12-15,False
-Medical Distribution,0.0,0.3,Down,0.0,Oversold,2026-12-15,False
-Luxury Goods,0.0,0.014285714285714285,Down,-0.014285714285714285,Oversold,2026-12-15,False
-Lumber & Wood Production,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Insurance - Life,0.0,0.0,Down,-0.015384615384615385,Oversold,2026-12-15,False
-Insurance - Specialty,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Insurance - Reinsurance,0.0,0.08333333333333333,Down,-0.033333333333333326,Oversold,2026-12-15,False
-Internet Retail,0.0,0.05,Down,-0.0111111111111111,Oversold,2026-12-15,False
-Leisure,0.0,0.10769230769230771,Down,-0.007692307692307665,Oversold,2026-12-15,False
-Grocery Stores,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Gold,0.0,0.03957730812013348,Down,-0.006666666666666668,Oversold,2026-12-15,False
-Gambling,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Footwear & Accessories,0.0,0.1,Down,-0.028571428571428553,Oversold,2026-12-15,False
-Industrial Distribution,0.0,0.11578947368421053,Down,-0.015789473684210548,Oversold,2026-12-15,False
-Home Improvement Retail,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
+Diagnostics & Research,0.6206896551724138,0.3697044334975369,Up,0.012068965517241348,Overbought,2026-12-16,False
+Broadcasting,0.5,0.15,Up,0.04999999999999999,Overbought,2026-12-16,False
+Electronic Gaming & Multimedia,0.4,0.5,Down,0.0,Overbought,2026-12-16,False
+Entertainment,0.38461538461538464,0.5038461538461538,Down,-0.01538461538461533,Overbought,2026-12-16,False
+Security & Protection Services,0.375,0.4625,Down,-0.024999999999999967,Overbought,2026-12-16,False
+Medical Devices,0.3584905660377358,0.2906699109251828,Down,-0.006458635703918747,Normal,2026-12-16,False
+Software - Infrastructure,0.35443037974683544,0.41789134183198706,Down,-0.0035813522692189625,Normal,2026-12-16,False
+Silver,0.3333333333333333,0.08333333333333333,Up,0.033333333333333326,Normal,2026-12-16,False
+Drug Manufacturers - Specialty & Generic,0.3333333333333333,0.3736467236467237,Down,-0.016666666666666607,Normal,2026-12-16,False
+Electronics & Computer Distribution,0.2857142857142857,0.22857142857142856,Up,5.551115123125783e-17,Normal,2026-12-16,False
+Food Distribution,0.2857142857142857,0.48571428571428565,Down,0.0,Normal,2026-12-16,False
+Consumer Electronics,0.25,0.275,Down,-0.024999999999999967,Normal,2026-12-16,False
+Financial Conglomerates,0.25,0.15,Down,0.0,Normal,2026-12-16,False
+Advertising Agencies,0.25,0.3211538461538462,Down,-0.01346153846153847,Normal,2026-12-16,False
+Computer Hardware,0.25,0.1588095238095238,Up,0.0035714285714285587,Normal,2026-12-16,False
+Medical Instruments & Supplies,0.23333333333333334,0.19666666666666666,Up,0.006666666666666654,Normal,2026-12-16,False
+Discount Stores,0.2222222222222222,0.42222222222222217,Down,-0.04444444444444451,Normal,2026-12-16,False
+Consulting Services,0.2222222222222222,0.605,Down,-0.033333333333333326,Normal,2026-12-16,False
+Biotechnology,0.21348314606741572,0.2272069319730452,Down,-0.009541737749279328,Normal,2026-12-16,False
+Metal Fabrication,0.2,0.1192929292929293,Up,0.01090909090909091,Normal,2026-12-16,False
+Health Information Services,0.2,0.16631578947368422,Down,-0.009999999999999981,Normal,2026-12-16,False
+Insurance - Brokers,0.2,0.3933333333333333,Down,-0.03999999999999998,Normal,2026-12-16,False
+REIT - Healthcare Facilities,0.2,0.19714285714285715,Down,-0.001428571428571418,Normal,2026-12-16,False
+Software - Application,0.17894736842105263,0.2713524214623451,Down,-0.02149920255183413,Normal,2026-12-16,False
+Internet Content & Information,0.17391304347826086,0.17944664031620552,Up,0.004347826086956497,Normal,2026-12-16,False
+Utilities - Independent Power Producers,0.16666666666666666,0.09523809523809523,Up,0.016666666666666663,Normal,2026-12-16,False
+Airlines,0.16666666666666666,0.12121212121212122,Down,-0.010606060606060591,Normal,2026-12-16,False
+Communication Equipment,0.15,0.21471861471861473,Up,0.005909090909090892,Normal,2026-12-16,False
+Information Technology Services,0.14285714285714285,0.2953346203346204,Down,-0.018146718146718144,Normal,2026-12-16,False
+Luxury Goods,0.14285714285714285,0.014285714285714285,Down,0.0,Normal,2026-12-16,False
+Medical Care Facilities,0.13793103448275862,0.16402298850574712,Up,0.0034482758620689447,Normal,2026-12-16,False
+Marine Shipping,0.13333333333333333,0.33999999999999997,Down,-0.013333333333333364,Normal,2026-12-16,False
+Drug Manufacturers - General,0.13333333333333333,0.28,Down,-0.019999999999999962,Normal,2026-12-16,False
+Telecom Services,0.13333333333333333,0.12250366568914957,Up,0.0004301075268817317,Normal,2026-12-16,False
+Rental & Leasing Services,0.125,0.21691176470588233,Down,-0.005147058823529449,Normal,2026-12-16,False
+Restaurants,0.1111111111111111,0.23652618135376757,Down,-0.016475095785440597,Normal,2026-12-16,False
+REIT - Diversified,0.1111111111111111,0.07222222222222223,Up,0.011111111111111113,Normal,2026-12-16,False
+Building Materials,0.1111111111111111,0.09262626262626263,Up,0.002777777777777782,Normal,2026-12-16,False
+Aerospace & Defense,0.10714285714285714,0.11221804511278195,Down,0.0,Normal,2026-12-16,False
+Specialty Business Services,0.1,0.18201298701298702,Down,-0.009047619047619054,Normal,2026-12-16,False
+"Furnishings, Fixtures & Appliances",0.1,0.18,Up,0.0009090909090908872,Normal,2026-12-16,False
+Packaged Foods,0.0967741935483871,0.10534346069806222,Up,0.0005865102639296127,Oversold,2026-12-16,False
+Resorts & Casinos,0.09090909090909091,0.12727272727272726,Up,0.009090909090909066,Oversold,2026-12-16,False
+Apparel Manufacturing,0.09090909090909091,0.12954545454545457,Down,-0.0159090909090909,Oversold,2026-12-16,False
+Auto & Truck Dealerships,0.08333333333333333,0.08333333333333334,Up,1.3877787807814457e-17,Oversold,2026-12-16,False
+Leisure,0.08333333333333333,0.10064102564102564,Down,-0.007051282051282068,Oversold,2026-12-16,False
+Travel Services,0.08333333333333333,0.26666666666666666,Down,-0.024999999999999967,Oversold,2026-12-16,False
+Electronic Components,0.08,0.05492307692307693,Up,0.0003076923076923213,Oversold,2026-12-16,False
+Integrated Freight & Logistics,0.07692307692307693,0.18021978021978022,Down,-0.015384615384615413,Oversold,2026-12-16,False
+Engineering & Construction,0.07407407407407407,0.06970899470899469,Down,0.0,Oversold,2026-12-16,False
+REIT - Residential,0.06666666666666667,0.06666666666666667,Down,0.0,Oversold,2026-12-16,False
+Semiconductors,0.0625,0.046187943262411345,Up,0.001994680851063829,Oversold,2026-12-16,False
+Scientific & Technical Instruments,0.058823529411764705,0.18235294117647058,Down,-0.023529411764705882,Oversold,2026-12-16,False
+Specialty Retail,0.05555555555555555,0.12637426900584794,Down,-0.014444444444444454,Oversold,2026-12-16,False
+Apparel Retail,0.05555555555555555,0.0565359477124183,Down,-0.004970760233918112,Oversold,2026-12-16,False
+Insurance - Property & Casualty,0.05405405405405406,0.13814968814968814,Down,-0.015107415107415118,Oversold,2026-12-16,False
+Oil & Gas Midstream,0.046511627906976744,0.2395348837209302,Down,-0.01395348837209301,Oversold,2026-12-16,False
+Specialty Industrial Machinery,0.043478260869565216,0.07974098057354301,Down,-0.012673450508788167,Oversold,2026-12-16,False
+Semiconductor Equipment & Materials,0.038461538461538464,0.023076923076923078,Down,0.0,Oversold,2026-12-16,False
+Gold,0.03571428571428571,0.03648207002489538,Down,-0.0030952380952380953,Oversold,2026-12-16,False
+Specialty Chemicals,0.027777777777777776,0.08110874031926664,Down,-0.016141141141141138,Oversold,2026-12-16,False
+Capital Markets,0.02702702702702703,0.09391135496398653,Down,-0.010455192034139416,Oversold,2026-12-16,False
+Shell Companies,0.01818181818181818,0.017963907567748745,Up,0.00012326656394452684,Oversold,2026-12-16,False
+Banks - Regional,0.005319148936170213,0.013520271974978928,Down,-0.0021418818978268285,Oversold,2026-12-16,False
+Agricultural Inputs,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Airports & Air Services,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Auto Parts,0.0,0.04074074074074074,Down,0.0,Oversold,2026-12-16,False
+Beverages - Non-Alcoholic,0.0,0.16363636363636364,Down,-0.027272727272727254,Oversold,2026-12-16,False
+Beverages - Wineries & Distilleries,0.0,0.15,Down,-0.024999999999999994,Oversold,2026-12-16,False
+Banks - Diversified,0.0,0.0,Down,-0.004999999999999995,Oversold,2026-12-16,False
+Beverages - Brewers,0.0,0.07999999999999999,Down,0.0,Oversold,2026-12-16,False
+Aluminum,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Asset Management,0.0,0.04571425154447543,Down,-0.019696969696969692,Oversold,2026-12-16,False
+Auto Manufacturers,0.0,0.04444444444444444,Down,0.0,Oversold,2026-12-16,False
+Business Equipment & Supplies,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Farm Products,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Farm & Heavy Construction Machinery,0.0,0.08125,Down,-0.018750000000000003,Oversold,2026-12-16,False
+Education & Training Services,0.0,0.06153846153846154,Down,0.0,Oversold,2026-12-16,False
+Electrical Equipment & Parts,0.0,0.06952380952380953,Down,-0.006666666666666668,Oversold,2026-12-16,False
+Credit Services,0.0,0.07857142857142858,Down,-0.021428571428571422,Oversold,2026-12-16,False
+Department Stores,0.0,0.1,Down,-0.033333333333333326,Oversold,2026-12-16,False
+Building Products & Equipment,0.0,0.06847826086956521,Down,-0.020833333333333343,Oversold,2026-12-16,False
+Copper,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Medical Distribution,0.0,0.275,Down,-0.024999999999999967,Oversold,2026-12-16,False
+Lodging,0.0,0.45555555555555555,Down,-0.06666666666666671,Oversold,2026-12-16,False
+Lumber & Wood Production,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Internet Retail,0.0,0.03888888888888888,Down,-0.01111111111111112,Oversold,2026-12-16,False
+Insurance - Specialty,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Insurance - Reinsurance,0.0,0.06666666666666667,Down,-0.016666666666666663,Oversold,2026-12-16,False
+Insurance - Life,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Financial Data & Stock Exchanges,0.0,0.3181818181818182,Down,-0.04545454545454547,Oversold,2026-12-16,False
+Healthcare Plans,0.0,0.16666666666666666,Down,-0.022222222222222227,Oversold,2026-12-16,False
+Grocery Stores,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Gambling,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Home Improvement Retail,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Industrial Distribution,0.0,0.1,Down,-0.01578947368421052,Oversold,2026-12-16,False
+Household & Personal Products,0.0,0.2,Down,-0.042857142857142816,Oversold,2026-12-16,False
 Infrastructure Operations,0.0,0.0,Down,0.0,Oversold,2026-03-27,True
-Insurance - Diversified,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Financial Data & Stock Exchanges,0.0,0.36363636363636365,Down,-0.03636363636363632,Oversold,2026-12-15,False
-Consumer Electronics,0.0,0.3,Down,-0.10000000000000003,Oversold,2026-12-15,False
-Conglomerates,0.0,0.12727272727272726,Down,-0.027272727272727282,Oversold,2026-12-15,False
-Confectioners,0.0,0.06666666666666665,Down,0.0,Oversold,2026-12-15,False
-Coking Coal,0.0,0.09999999999999998,Down,0.0,Oversold,2026-12-15,False
-Closed-End Fund - Debt,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Closed-End Fund - Equity,0.0,0.01019230769230769,Down,0.0,Oversold,2026-12-15,False
-Publishing,0.0,0.025,Down,0.0,Oversold,2026-12-15,False
-Oil & Gas Refining & Marketing,0.0,0.025,Down,0.0,Oversold,2026-12-15,False
-Other Industrial Metals & Mining,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Other Precious Metals & Mining,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Oil & Gas Drilling,0.0,0.11428571428571428,Down,0.0,Oversold,2026-12-15,False
-Oil & Gas E&P,0.0,0.03226235146966854,Down,0.0,Oversold,2026-12-15,False
-Oil & Gas Equipment & Services,0.0,0.08620689655172413,Down,-0.006896551724137945,Oversold,2026-12-15,False
-Oil & Gas Integrated,0.0,0.047058823529411764,Down,0.0,Oversold,2026-12-15,False
-Mortgage Finance,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Residential Construction,0.0,0.11758241758241758,Down,-0.01428571428571429,Oversold,2026-12-15,False
-REIT - Specialty,0.0,0.04395604395604395,Down,-0.007142857142857145,Oversold,2026-12-15,False
-REIT - Retail,0.0,0.008695652173913044,Down,-0.004347826086956521,Oversold,2026-12-15,False
-REIT - Office,0.0,0.075,Down,-0.020000000000000004,Oversold,2026-12-15,False
-REIT - Industrial,0.0,0.06153846153846154,Down,-0.007692307692307693,Oversold,2026-12-15,False
-REIT - Mortgage,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Recreational Vehicles,0.0,0.01,Down,-0.01,Oversold,2026-12-15,False
-REIT - Hotel & Motel,0.0,0.6100000000000001,Down,-0.07999999999999996,Oversold,2026-12-15,False
-Railroads,0.0,0.2125,Down,-0.05000000000000002,Oversold,2026-12-15,False
-Real Estate - Diversified,0.0,0.03333333333333333,Down,0.0,Oversold,2026-12-15,False
-Real Estate - Development,0.0,0.13333333333333333,Down,-0.033333333333333326,Oversold,2026-12-15,False
-Packaging & Containers,0.0,0.08666666666666667,Down,-0.006666666666666668,Oversold,2026-12-15,False
-Paper & Paper Products,0.0,0.3,Down,-0.04999999999999999,Oversold,2026-12-15,False
-Personal Services,0.0,0.05,Down,0.0,Oversold,2026-12-15,False
-Pollution & Treatment Controls,0.0,0.13333333333333333,Down,0.0,Oversold,2026-12-15,False
-Semiconductor Equipment & Materials,0.0,0.023076923076923078,Down,-0.00384615384615385,Oversold,2026-12-15,False
-Staffing & Employment Services,0.0,0.05555555555555556,Down,0.0,Oversold,2026-12-15,False
-Specialty Industrial Machinery,0.0,0.09241443108233117,Down,-0.016666666666666677,Oversold,2026-12-15,False
-Solar,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Silver,0.0,0.05,Down,0.0,Oversold,2026-12-15,False
-Thermal Coal,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Tobacco,0.0,0.14,Down,0.0,Oversold,2026-12-15,False
-Textile Manufacturing,0.0,0.0,Down,-0.1,Oversold,2026-12-15,False
-Steel,0.0,0.09999999999999998,Down,0.0,Oversold,2026-12-15,False
-Trucking,0.0,0.09242424242424241,Down,-0.016666666666666677,Oversold,2026-12-15,False
-Tools & Accessories,0.0,0.04285714285714286,Down,0.0,Oversold,2026-12-15,False
-Utilities - Diversified,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Uranium,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Utilities - Regulated Electric,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Utilities - Regulated Gas,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Utilities - Renewable,0.0,0.0,Down,0.0,Oversold,2026-12-15,False
-Waste Management,0.0,0.08888888888888888,Down,-0.011111111111111127,Oversold,2026-12-15,False
+Insurance - Diversified,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Footwear & Accessories,0.0,0.07142857142857142,Down,-0.02857142857142858,Oversold,2026-12-16,False
+Conglomerates,0.0,0.10909090909090909,Down,-0.018181818181818174,Oversold,2026-12-16,False
+Coking Coal,0.0,0.09999999999999998,Down,0.0,Oversold,2026-12-16,False
+Confectioners,0.0,0.03333333333333332,Down,-0.03333333333333333,Oversold,2026-12-16,False
+Chemicals,0.0,0.012499999999999989,Down,0.0,Oversold,2026-12-16,False
+Closed-End Fund - Debt,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Closed-End Fund - Equity,0.0,0.01019230769230769,Down,0.0,Oversold,2026-12-16,False
+Closed-End Fund - Foreign,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Oil & Gas Refining & Marketing,0.0,0.025,Down,0.0,Oversold,2026-12-16,False
+Other Industrial Metals & Mining,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Other Precious Metals & Mining,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Packaging & Containers,0.0,0.08,Down,-0.006666666666666668,Oversold,2026-12-16,False
+Oil & Gas E&P,0.0,0.029698248905565976,Down,-0.0025641025641025654,Oversold,2026-12-16,False
+Oil & Gas Equipment & Services,0.0,0.06896551724137931,Down,-0.01724137931034482,Oversold,2026-12-16,False
+Oil & Gas Integrated,0.0,0.047058823529411764,Down,0.0,Oversold,2026-12-16,False
+Oil & Gas Drilling,0.0,0.11428571428571428,Down,0.0,Oversold,2026-12-16,False
+Residential Construction,0.0,0.10329670329670329,Down,-0.01428571428571429,Oversold,2026-12-16,False
+REIT - Specialty,0.0,0.04395604395604395,Down,0.0,Oversold,2026-12-16,False
+REIT - Retail,0.0,0.008695652173913044,Down,0.0,Oversold,2026-12-16,False
+REIT - Office,0.0,0.05500000000000001,Down,-0.01999999999999999,Oversold,2026-12-16,False
+REIT - Industrial,0.0,0.046153846153846156,Down,-0.015384615384615385,Oversold,2026-12-16,False
+REIT - Mortgage,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Recreational Vehicles,0.0,0.0,Down,-0.01,Oversold,2026-12-16,False
+REIT - Hotel & Motel,0.0,0.53,Down,-0.08000000000000007,Oversold,2026-12-16,False
+Real Estate - Development,0.0,0.1,Down,-0.033333333333333326,Oversold,2026-12-16,False
+Railroads,0.0,0.1625,Down,-0.04999999999999999,Oversold,2026-12-16,False
+Real Estate - Diversified,0.0,0.0,Down,-0.03333333333333333,Oversold,2026-12-16,False
+Real Estate Services,0.0,0.15494505494505495,Down,-0.015384615384615385,Oversold,2026-12-16,False
+Paper & Paper Products,0.0,0.25,Down,-0.04999999999999999,Oversold,2026-12-16,False
+Personal Services,0.0,0.0375,Down,-0.012500000000000004,Oversold,2026-12-16,False
+Pollution & Treatment Controls,0.0,0.1,Down,-0.033333333333333326,Oversold,2026-12-16,False
+Publishing,0.0,0.025,Down,0.0,Oversold,2026-12-16,False
+Mortgage Finance,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Solar,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Staffing & Employment Services,0.0,0.05555555555555556,Down,0.0,Oversold,2026-12-16,False
+Textile Manufacturing,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Thermal Coal,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Tobacco,0.0,0.12000000000000002,Down,-0.01999999999999999,Oversold,2026-12-16,False
+Tools & Accessories,0.0,0.04285714285714286,Down,0.0,Oversold,2026-12-16,False
+Steel,0.0,0.09,Down,-0.009999999999999981,Oversold,2026-12-16,False
+Trucking,0.0,0.07575757575757573,Down,-0.016666666666666677,Oversold,2026-12-16,False
+Uranium,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Utilities - Diversified,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Utilities - Regulated Electric,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Utilities - Regulated Gas,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Utilities - Regulated Water,0.0,0.25,Down,0.0,Oversold,2026-12-16,False
+Utilities - Renewable,0.0,0.0,Down,0.0,Oversold,2026-12-16,False
+Waste Management,0.0,0.06666666666666668,Down,-0.0222222222222222,Oversold,2026-12-16,False
