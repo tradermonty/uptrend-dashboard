@@ -1,5 +1,18 @@
 [
  {
+  "date": "2026-12-17",
+  "ratio_pct": 12.8,
+  "count": 347,
+  "total": 2719,
+  "score": 31.0,
+  "zone": "Cautious",
+  "exposure": "Defensive (30-60%)",
+  "pages": {
+   "en": "2026/12/2026-12-17-en.html",
+   "ja": "2026/12/2026-12-17-ja.html"
+  }
+ },
+ {
   "date": "2026-12-16",
   "ratio_pct": 9.6,
   "count": 258,
