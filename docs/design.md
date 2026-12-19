@@ -953,7 +953,7 @@ python import_excel.py data/export.xlsx --dry-run
 
 | Column | Required | Description |
 |--------|----------|-------------|
-| Date | Yes | Date (M/D/YYYY, etc., any format parseable by pandas) |
+| Date | Yes | Excel calendar date/datetime or ISO / M/D/YYYY text (see §11.1) |
 | Count | Yes | Uptrend stock count |
 | Total | Yes | Total stock count |
 | Other | No | Ignored (pre-calculated columns like Ratio, 10MA, etc.) |
@@ -2062,8 +2062,17 @@ uptrend-dashboard becomes a self-contained application that handles "data collec
 | File format | `.xlsx` (downloaded from Google Sheets) |
 | Sheet structure | Same as Google Sheets (sheet names correspond to category names) |
 | Required columns | Date, Count, Total |
-| Date format | `M/D/YYYY`, `YYYY-MM-DD`, Excel serial values, etc. (any format parseable by pandas) |
+| Date format | Excel date-formatted cells, datetimes, `M/D/YYYY` and ISO `YYYY-MM-DD` text with optional time |
 | Character encoding | UTF-8 |
+
+**Date validation revision 2026-12-18 (#31).** `_calendar_dates(values, sheet)`
+checks raw types before conversion. Unformatted numbers, numeric serial text
+and booleans fail the sheet. Calendar dates retain their source day, including
+the local date of timestamps with an offset. Empty dates and invalid calendar
+text are skipped. Duplicate dates generate a warning identifying both source
+rows. Last accepted row wins. `tests/test_excel_dates.py` covers both Excel
+epochs, mixed cell types, duplicate dates, preservation of existing keys and
+dry runs. See [Excel date handling](operations/excel-dates.md).
 
 ### 11.2 Sheet Name Mapping
 
