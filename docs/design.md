@@ -470,17 +470,17 @@ SQLite uptrend_raw table
 ### 3.3 SQLite Table Definition
 
 ```sql
-CREATE TABLE IF NOT EXISTS uptrend_raw (
+CREATE TABLE uptrend_raw (
     date      TEXT    NOT NULL,   -- 'YYYY-MM-DD' (ISO 8601)
     worksheet TEXT    NOT NULL,   -- 'all', 'sec_technology', etc.
-    count     INTEGER NOT NULL CHECK (count >= 0),   -- uptrend stock count
-    total     INTEGER NOT NULL CHECK (total >= 0),   -- total stock count
+    count     INTEGER NOT NULL CHECK (typeof(count) = 'integer' AND count >= 0),
+    total     INTEGER NOT NULL CHECK (typeof(total) = 'integer' AND total >= 0),
     CHECK (count <= total),
     PRIMARY KEY (date, worksheet)
 );
 
-CREATE INDEX IF NOT EXISTS idx_uptrend_raw_worksheet
-    ON uptrend_raw (worksheet, date);
+CREATE INDEX idx_uptrend_raw_worksheet ON uptrend_raw (worksheet, date);
+PRAGMA user_version = 1;
 ```
 
 **Table: `uptrend_raw`**
@@ -494,7 +494,7 @@ CREATE INDEX IF NOT EXISTS idx_uptrend_raw_worksheet
 
 **Table-level CHECK constraint:** `count <= total`
 
-> **Note (v3.2):** CHECK constraints are enforced only for newly created databases. Existing databases retain the original schema since `CREATE TABLE IF NOT EXISTS` skips table creation when the table already exists. Python-level validation in `_validate_counts()` and `upsert_bulk()` provides equivalent enforcement regardless of DB schema version.
+**Schema version 1 (Issue #8).** The count checks apply after SQLite affinity conversion. Both fields must be stored as INTEGER. Legacy databases (user_version 0) can still be read and receive validated DBClient writes. Opening an existing schema never upgrades it or adds an index. See the [offline upgrade and recovery procedure](operations/sqlite-migration.md) before changing any existing store.
 
 **Composite primary key:** `(date, worksheet)` — Prevents duplicates for the same date and category
 **Index:** `(worksheet, date)` — Optimizes time-series queries by category
@@ -627,7 +627,7 @@ Centrally manages constants used across all modules.
 |--------|-----------|-------------|
 | `__init__` | `(db_path: str = "data/uptrend.db")` | DB connection, automatic table creation |
 | `_connection` | `() -> ContextManager` | DB connection context manager (auto commit/rollback/close) |
-| `_init_tables` | `() -> None` | Execute CREATE TABLE IF NOT EXISTS |
+| `_init_tables` | `() -> None` | Call `src.db_schema.initialize_empty(conn)` to create schema v1 only in an empty unversioned store |
 | `_coerce_whole_number` | `(value, field_name) -> int` | Static. Exact native signed-64-bit int from typed Python/NumPy integer or finite whole float; reject bool/missing/unsupported/out-of-range input (Issue #7) |
 | `_validate_counts` | `(count, total) -> Tuple[int, int]` | Coerce + validate non-negative, count <= total (v3.2) |
 | `upsert_raw_data` | `(date, worksheet, count, total) -> None` | Single row UPSERT with worksheet + count/total validation |
@@ -641,10 +641,13 @@ Centrally manages constants used across all modules.
 
 **data_processor.py additions (v5.9):** `prepare_constituents_table(df) -> DataFrame` (display columns Ticker / Company / Uptrend / Market Cap ($M) / Change / Perf Week / Perf YTD; uptrend first, then market cap desc; Ticker values are Finviz URLs), `finviz_chart_url(ticker) -> str`, `TICKER_LINK_PATTERN`, `style_constituent_row(row) -> List[str]`, `summarize_constituents(df) -> {"total", "uptrend", "as_of"}`. **constants.py:** `CONSTITUENT_COLUMNS`. **mobile_ui.py:** `mobile_columns(columns, is_mobile, keep=MOBILE_TABLE_COLUMNS)`, `MOBILE_CONSTITUENT_COLUMNS`.
 
+**Offline database upgrades.** `migrate_db.py --db PATH` calls `src.db_schema.preflight(path)`. Adding `--apply --backup NEW_PATH` calls `migrate(path, backup)`. Both return version and raw row count. The upgrade runs under BEGIN IMMEDIATE, verifies a SQLite backup, rebuilds only the known v0 raw table and index, checks integrity and schema, then commits. Repeating the command on v1 only verifies the store. `tests/test_db_migration.py` covers direct SQL constraints, legacy reads, rollback, backups, schema drift and a disposable copy of the checked-out database.
+
 **DB validation revision history:**
 
 | Date | Change |
 |------|--------|
+| 2026-12-18 | Issue #8: versioned SQLite schema and explicit offline migration. Published data stays unchanged. |
 | 2026-11-14 | Issue #7: shared scalar/bulk native-integer validation, exact signed-64-bit bounds, positional binding, duplicate required-column rejection, and atomicity regressions. No historical data/schema rewrite. |
 
 **Count/Total Validation (Issue #7):**
