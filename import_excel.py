@@ -72,11 +72,12 @@ def import_excel(
 
         result[sheet_name] = len(rows)
         if not dry_run and rows:
-            bulk_df = pd.DataFrame(
-                [(day, sheet_name, count, total) for day, (count, total) in rows.items()],
-                columns=["date", "worksheet", "count", "total"],
-                dtype=object,
-            )
+            bulk_df = pd.DataFrame({
+                "date": list(rows),
+                "worksheet": sheet_name,
+                "count": [pair[0] for pair in rows.values()],
+                "total": [pair[1] for pair in rows.values()],
+            })
             if client is None:
                 client = DBClient(db_path)
             client.upsert_bulk(bulk_df)
