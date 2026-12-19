@@ -595,6 +595,16 @@ class TestBuildSectorRankingTable:
             # Should be sorted descending by edge
             assert edges == sorted(edges, reverse=True)
 
+    def test_single_event_cannot_rank_a_sector(self, sample_all_data):
+        edges = self._make_sector_edge_df()
+        edges.loc[0, ["mean_change", "count"]] = [0.99, 1]
+        ranking = build_sector_ranking_table(sample_all_data, "converged", "low", edges)
+        assert ranking["Current Ratio"].is_monotonic_decreasing
+        low = ranking.loc[ranking["Support"] == "Low"]
+        assert low["Events"].tolist() == [1]
+        assert low["Positive share"].tolist() == [0.7]
+        assert (ranking["Support"] == "Meets minimum").sum() == 10
+
     def test_missing_bucket_falls_back_to_ratio(self, sample_all_data):
         """When no matching (regime, level_regime) in edge_df, fall back to Ratio sort."""
         edge_df = pd.DataFrame(columns=["sector_key", "regime", "level_regime", "mean_change", "win_rate", "count"])

@@ -13,44 +13,29 @@
 
 ## 1. Background & Motivation
 
-Sector Comparison チャート（10MA）の11セクターラインには、**密集（収束）と拡散（発散）のサイクル**が存在する。このパターンにはマーケットの先行シグナルとしての優位性がある。
+11セクターの上昇トレンド銘柄比率の10本移動平均から、同一観測日のセクター間の標準偏差を求める。
+以下は局面別の**市場全体の上昇トレンド銘柄比率の変化幅**。単位はパーセントポイント（pp）。株価リターンの検証は含まない。
 
-### 分析結果サマリー（2024-07〜2026-03、N=387日）
+### 再現用の数値（Issue #11）
 
-セクター10MA Uptrend Ratioの断面標準偏差（σ）を「分散指標（Dispersion）」として計算。
+[測定方法と再現手順](operations/dispersion-research.md)の固定スナップショット（`3c98210`）を使用。
+全セクターの10本移動平均が揃う観測日は2024-07-30〜2026-12-18の572件。
+旧稿の集計は当時のスナップショットと計算手順が不明のため差し替えた。
 
-#### 分散レジーム別の市場フォワードリターン
+| 集計対象 | 先の観測数 | 完了件数 | 平均変化幅（pp） | 上昇割合 |
+|---|---:|---:|---:|---:|
+| 全対象日 | 5 | 567 | −0.11 | 49.6% |
+| 収束・低水準への移行 | 5 | 6 | +3.72 | 83.3% |
+| 全対象日 | 10 | 562 | −0.18 | 47.2% |
+| 収束・低水準への移行 | 10 | 6 | +9.48 | 100.0% |
+| 全対象日 | 20 | 552 | −0.38 | 49.3% |
+| 収束・低水準への移行 | 20 | 6 | +13.67 | 100.0% |
 
-| 条件 | N | 5d後 | 10d後 | 20d後 |
-|------|---|------|-------|-------|
-| **低分散 + 低水準** (σ<p25 & mean<20%) | 90 | +0.018 | +0.045 | **+0.073** (勝率73%) |
-| 低分散（全般、σ<p25） | 97 | +0.018 | +0.045 | +0.068 |
-| ベースライン（全期間） | 387 | -0.003 | -0.003 | +0.000 |
-| 高分散（全般、σ>p75） | 97 | -0.006 | -0.010 | -0.018 |
-| **極端高分散**（σ>p90） | 39 | **-0.027** | -0.025 | -0.001 |
+移行事例は6件のみで、観測期間が重なる場合もある。標本内の記述統計から将来の上昇確率や運用成績は推定できない。
+全局面と各セクターの集計は再現スクリプトで生成する。
 
-#### 収束後に最も上昇するセクター（10d後）
-
-| Sector | Mean Change | Win Rate |
-|--------|-------------|----------|
-| Financial | +0.062 | 74.2% |
-| Industrials | +0.052 | 69.1% |
-| Consumer Cyclical | +0.047 | 70.1% |
-| Basic Materials | +0.044 | 70.1% |
-
-#### 高分散期にプラスを維持するセクター
-
-| Sector | Mean 10d Change | Win Rate |
-|--------|-----------------|----------|
-| Energy | +0.052 | 73.6% |
-| Utilities | +0.029 | 69.0% |
-| 他の全セクター | マイナス | <50% |
-
-#### 実例: 2025年3月
-
-- 2025-03-18: σ=0.037（データ全期間の最小値）、平均Ratio≒10%
-- 全セクターが一斉に沈んだ「キャピチュレーション」状態
-- その後マーケットは回復へ
+以下の画面案・API案は当初の構想を含む。特に `calculate_forward_stats()` と `ForwardStats` は未実装。
+実際の計算と表示は [設計書](design.md) の Issue #11 改訂と上記の再現手順を参照。
 
 ---
 
@@ -107,7 +92,7 @@ left-to-right sequential state machine (replaces the prior lookahead `_stabilize
   change.)
 - **Initial regime**: the first non-NaN classification becomes the baseline immediately and is never
   relabeled.
-- Forward-return / sector-edge events use the composite `(regime, level_regime)` transition, which now
+- Market / sector breadth events use the composite `(regime, level_regime)` transition, which now
   occurs on the confirmation date (see Section 2.5).
 
 Level regime (mean_ratio):
@@ -399,7 +384,7 @@ build_sector_ranking_table() — NEW in data_processor.py
 
 ### Known Limitations
 
-- **Sample size**: 約387日分のデータ（2024-07〜2026-03）。複数のフルマーケットサイクルでの検証が必要
+- **Sample size**: 局面によっては移行事例が数件に限られる。複数のフルマーケットサイクルでの検証が必要
 - **Expanding window**: 初期60日間は固定フォールバック閾値を使用
 - **Forward return**: Uptrend Ratio の変化であり、実際の株価リターンではない
 

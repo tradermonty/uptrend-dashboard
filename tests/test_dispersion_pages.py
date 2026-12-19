@@ -21,7 +21,10 @@ def page_data(state):
     dates = pd.bdate_range("2026-01-05", periods=30)
     raw = pd.DataFrame({"date": dates, "count": [50] * 30, "total": [500] * 30})
     data = {key: calculate_indicators(raw) for key in ["all", *SECTORS]}
-    if state == "partial":
+    if state == "increasing_market":
+        data["all"].loc[9, "ratio"] = 0.20
+        data["all"].loc[14, "ratio"] = 0.25
+    elif state == "partial":
         data[SECTORS[-1]].loc[29, "ma_10"] = np.nan
     elif state == "never_complete":
         data.pop(SECTORS[-1])
@@ -78,3 +81,21 @@ def test_complete_latest_displays_asof_and_current_regime(filename, tmp_path):
         assert len(kpi_cards(app)) == 4
     else:
         assert "σ=" in text
+
+
+def test_historical_breadth_units_and_low_support_fallback(tmp_path):
+    app = render_page("6_Dispersion_Monitor.py", "increasing_market", tmp_path)
+    assert not app.exception
+    text = "\n".join(x.value for x in app.caption)
+    assert "Ranked by current ratio" in text
+    assert "at least 5" in text
+    assert "percentage points" in text
+    assert "overlap" in text
+    assert "in-sample" in text
+    ranking, market = [table.value for table in app.dataframe]
+    assert (ranking["Events"] == 1).all()
+    assert (ranking["Support"] == "Low").all()
+    assert set(market["Observations ahead"]) == {5, 10, 20}
+    assert (market["Events"] == 1).all()
+    assert market.loc[market["Observations ahead"] == 5, "Mean Δ (pp)"].item() == pytest.approx(5.0)
+    assert "mean_return" not in market

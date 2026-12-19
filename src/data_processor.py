@@ -432,20 +432,30 @@ def prepare_all_timeseries_csv(all_data: Dict[str, pd.DataFrame]) -> pd.DataFram
     return pd.concat(frames, ignore_index=True)
 
 
+MIN_EDGE_EVENTS = 5
+
+
+def can_rank_by_history(ranking: pd.DataFrame, regime: str) -> bool:
+    """Use the same ordering rule across all sectors and in the caption."""
+    return (
+        regime in ("converged", "diverged")
+        and not ranking.empty
+        and ranking["Events"].ge(MIN_EDGE_EVENTS).all()
+        and np.isfinite(ranking["Historical Edge"]).all()
+    )
+
+
 def build_sector_ranking_table(
     sector_data: Dict[str, pd.DataFrame],
     regime: str,
     level_regime: str,
     sector_edge_df: pd.DataFrame,
 ) -> pd.DataFrame:
-    """Build a regime-aware sector ranking table.
-
-    Sort order depends on (regime, level_regime):
-    - converged or diverged with edge data: by Historical Edge descending
-    - normal or no edge data: by Current Ratio descending
-    """
-    expected_cols = ["Sector", "Current Ratio", "10MA", "Trend", "Historical Edge"]
-
+    """Rank by decimal 10MA change only with enough events for every sector."""
+    columns = [
+        "Sector", "Current Ratio", "10MA", "Trend", "Historical Edge",
+        "Events", "Positive share", "Support",
+    ]
     rows = []
     for name, df in sector_data.items():
         if not name.startswith("sec_") or df.empty:
@@ -456,33 +466,29 @@ def build_sector_ranking_table(
             "Current Ratio": status["ratio"],
             "10MA": status["ratio_10ma"],
             "Trend": _trend_label(status["trend"]),
-            "Historical Edge": None,
             "_key": name,
         })
 
     if not rows:
-        return pd.DataFrame(columns=expected_cols)
+        return pd.DataFrame(columns=columns)
 
     result = pd.DataFrame(rows)
-
-    edge_matched = False
+    result["Historical Edge"] = np.nan
+    result["Positive share"] = np.nan
+    result["Events"] = 0
     if not sector_edge_df.empty:
         bucket = sector_edge_df[
             (sector_edge_df["regime"] == regime) &
             (sector_edge_df["level_regime"] == level_regime)
-        ]
+        ].set_index("sector_key")
         if not bucket.empty:
-            edge_map = dict(zip(bucket["sector_key"], bucket["mean_change"]))
-            result["Historical Edge"] = result["_key"].map(edge_map)
-            edge_matched = result["Historical Edge"].notna().any()
+            result["Historical Edge"] = result["_key"].map(bucket["mean_change"])
+            result["Positive share"] = result["_key"].map(bucket["win_rate"])
+            result["Events"] = result["_key"].map(bucket["count"]).fillna(0).astype(int)
 
-    if edge_matched and regime in ("converged", "diverged"):
-        result = result.sort_values("Historical Edge", ascending=False, na_position="last")
-    else:
-        result = result.sort_values("Current Ratio", ascending=False)
-
-    result = result.drop(columns=["_key"]).reset_index(drop=True)
-    return result
+    result["Support"] = np.where(result["Events"] >= MIN_EDGE_EVENTS, "Meets minimum", "Low")
+    order = "Historical Edge" if can_rank_by_history(result, regime) else "Current Ratio"
+    return result[columns].sort_values(order, ascending=False, kind="stable").reset_index(drop=True)
 
 
 def prepare_dispersion_csv(dispersion_df: pd.DataFrame) -> pd.DataFrame:

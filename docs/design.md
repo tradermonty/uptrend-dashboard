@@ -188,13 +188,20 @@ Each page gets a `<nav id="explainer-nav">` right after `<body>` with relative l
 - **Exception scope**: `collect_all()` catches `RequestException` and `ValueError` (which includes `InvalidFinvizResponse`); the separate `EmptyDataError` entry was removed with the `read_csv` call that raised it.
 - **No published data changes**: existing DB rows and CSVs are untouched.
 
+### Revision 2026-12-18 — Dispersion Monitor breadth outcomes (Issue #11)
+
+- `breadth_observations(dispersion_df, values, windows)` aligns confirmed composite states with a date-indexed worksheet. `summarize_breadth(samples, baseline=False)` selects transition events or, with baseline enabled, all eligible starts. Endpoints must be finite. Sampling fewer starts still allows overlapping outcomes.
+- `calculate_market_breadth_changes(dispersion_df, market_df, windows=(5, 10, 20))` returns `regime, level_regime, window, mean_change, win_rate, count`. The compatibility wrapper `calculate_forward_returns()` preserves the legacy `mean_return` name. Values are decimal raw market breadth differences. `calculate_sector_edge(..., window=10)` measures changes in each sector's 10MA breadth. Windows count subsequent worksheet observations.
+- The Dispersion Monitor shows mean changes in percentage points, completed events, positive share and support for each bucket. `build_sector_ranking_table()` retains decimal `Historical Edge` internally and adds `Events`, `Positive share`, `Support`. `can_rank_by_history(ranking, regime)` requires converged/diverged and at least five events with finite means for every displayed sector. Otherwise the whole table uses current ratio. Chart filters leave both historical tables on full history.
+- [Offline reproduction and baseline](operations/dispersion-research.md) use `python -m scripts.dispersion_research` and the same calculation path. No dependency changes. Tests in `tests/test_breadth_history.py`, `tests/test_data_processor.py` and `tests/test_dispersion_pages.py` cover eligible endpoints, date alignment, baseline parity, single-event fallback and rendered units.
+
 ### v5.3 Key Changes (Causal Regime Confirmation)
 
 - **Causal regime stabilization**: `_stabilize_regime()` (whole-run re-labelling with lookahead) replaced by `_confirm_regime()` — a left-to-right sequential confirmation state machine. A regime change is confirmed only on the `min_days`-th consecutive valid day; before that, rows keep the previous confirmed regime (absorbing short blips as noise reduction).
 - **No lookahead / prefix-invariant labels**: each row's regime depends only on observations up to that row, so appending future history never relabels an earlier row. This is the core defect fix for Issue #4.
 - **Missing observations**: a NaN day resets the in-progress candidate run (a missing day provides no evidence), is emitted as NaN, and does not extend a run; it delays confirmation by requiring `min_days` consecutive valid days. (Old behavior counted a NaN-interrupted run as contiguous because it operated on `dropna()`; this is an intentional, conservative change.) A date with no row at all is not an observation and does not reset a run, because it cannot be told apart from a market holiday without a trading calendar.
 - **Initial regime**: the first non-NaN classification establishes the baseline immediately; it is never relabeled.
-- **Forward-return events**: composite `(regime, level_regime)` transition events now occur at the confirmation date rather than the run start, removing backdating in `calculate_forward_returns()` / `calculate_sector_edge()`.
+- **Breadth change events**: composite `(regime, level_regime)` transition events now occur at the confirmation date rather than the run start, removing backdating in `calculate_forward_returns()` / `calculate_sector_edge()`.
 - **One-time history change**: regime labels in `data/sector_dispersion.csv` change once; see `docs/corrections/2026-11-regime-relabel.md`.
 - **New tests**: `TestConfirmRegime`, `TestDispersionRegimePrefixInvariance`, `TestForwardReturnsConfirmationDate`.
 
@@ -213,8 +220,8 @@ Each page gets a `<nav id="explainer-nav">` right after `<body>` with relative l
 - **Cross-sectional dispersion indicator**: `calculate_sector_dispersion()` computes std dev across 11 sectors' 10MA values per day, with expanding-window adaptive thresholds (p25/p75/p90/median)
 - **Regime classification**: `converged` (σ < expanding p25), `normal`, `diverged` (σ > expanding p75), with `level_regime` based on mean ratio (`low`/`mid`/`high`)
 - **Signal detection**: `detect_dispersion_signals()` with 3 signals: CAPITULATION (converged+low), DIVERGENCE_WARNING (diverged), BREAKOUT_VELOCITY (velocity > p90 & dispersion < median)
-- **Forward returns**: `calculate_forward_returns()` using composite state transition events (not daily samples) to avoid overlapping-sample bias
-- **Sector edge**: `calculate_sector_edge()` computes per-sector performance after regime transitions, keyed by (regime, level_regime) for CAPITULATION-specific ranking
+- **Breadth changes**: `calculate_forward_returns()` samples composite state transitions. Outcome windows may overlap
+- **Sector edge**: `calculate_sector_edge()` computes the change in sector 10MA breadth after regime transitions, keyed by (regime, level_regime) for CAPITULATION-specific ranking
 - **New page**: `views/6_Dispersion_Monitor.py` — Signal banner, dual-axis dispersion chart, regime timeline, regime-aware sector ranking, historical stats
 - **Sector Comparison integration**: Sidebar dispersion gauge with regime badge and link to Dispersion Monitor
 - **New data processor functions**: `build_sector_ranking_table()` (regime-aware sort), `prepare_dispersion_csv()`
