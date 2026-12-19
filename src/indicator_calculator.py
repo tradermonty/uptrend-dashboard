@@ -406,139 +406,101 @@ def detect_dispersion_signals(
     return signals
 
 
+MARKET_WINDOWS = (5, 10, 20)
+SECTOR_WINDOW = 10
+
+
+def breadth_observations(
+    dispersion_df: pd.DataFrame,
+    values: pd.Series,
+    windows: Tuple[int, ...],
+) -> pd.DataFrame:
+    """Decimal breadth differences at every eligible start, including non-events.
+
+    Input values are indexed by worksheet date. Each horizon counts subsequent
+    observations of that worksheet, including rows with missing values. Only
+    finite endpoints qualify. The first confirmed composite state and changes
+    since the previous complete observation are events. Compute these BEFORE
+    filtering outcomes so missing values cannot move an event to a later day.
+    """
+    columns = ["date", "end_date", "regime", "level_regime", "window", "is_event", "change"]
+    if dispersion_df.empty or values.empty:
+        return pd.DataFrame(columns=columns)
+    states = ["regime", "level_regime"]
+    valid = dispersion_df.dropna(subset=states).set_index("date")[states].sort_index()
+    if valid.empty:
+        return pd.DataFrame(columns=columns)
+    valid["is_event"] = valid.ne(valid.shift(fill_value="")).any(axis=1)
+
+    series = pd.to_numeric(values, errors="coerce").sort_index()
+    samples = []
+    for window in windows:
+        if window < 1:
+            raise ValueError("Breadth horizons must be positive")
+        future = series.shift(-window)
+        finite = np.isfinite(series) & np.isfinite(future)
+        frame = valid.assign(
+            change=(future - series).where(finite),
+            end_date=series.index.to_series().shift(-window),
+        ).dropna(subset=["change"])
+        if not frame.empty:
+            frame["window"] = window
+            samples.append(frame.reset_index()[columns])
+    return pd.concat(samples, ignore_index=True) if samples else pd.DataFrame(columns=columns)
+
+
+def summarize_breadth(samples: pd.DataFrame, *, baseline: bool = False) -> pd.DataFrame:
+    """Summarize transitions by composite state, or pool all eligible starts."""
+    keys = ["window"] if baseline else ["regime", "level_regime", "window"]
+    if not baseline and not samples.empty:
+        samples = samples[samples["is_event"]]
+    if samples.empty:
+        return pd.DataFrame(columns=[*keys, "mean_change", "win_rate", "count"])
+    return samples.groupby(keys).agg(
+        mean_change=("change", "mean"),
+        win_rate=("change", lambda x: (x > 0).mean()),
+        count=("change", "size"),
+    ).reset_index()
+
+
+def calculate_market_breadth_changes(
+    dispersion_df: pd.DataFrame,
+    market_df: pd.DataFrame,
+    windows: Tuple[int, ...] = MARKET_WINDOWS,
+) -> pd.DataFrame:
+    """Changes in the raw market uptrend ratio, in decimal units by event bucket."""
+    market = market_df.set_index("date") if "date" in market_df else market_df
+    values = market["ratio"] if not market.empty else pd.Series(dtype=float)
+    return summarize_breadth(breadth_observations(dispersion_df, values, windows))
+
+
 def calculate_forward_returns(
     dispersion_df: pd.DataFrame,
     market_df: pd.DataFrame,
-    windows: Tuple[int, ...] = (5, 10, 20),
+    windows: Tuple[int, ...] = MARKET_WINDOWS,
 ) -> pd.DataFrame:
-    """Calculate forward returns by regime using composite state transition events.
-
-    Only counts the first day of each (regime, level_regime) transition as an event.
-
-    Args:
-        dispersion_df: Output of calculate_sector_dispersion().
-        market_df: DataFrame with 'date' and 'ratio' columns (e.g., all_data["all"]).
-        windows: Forward windows in trading days.
-
-    Returns:
-        DataFrame with columns: regime, level_regime, window, mean_return, win_rate, count.
-    """
-    output_cols = ["regime", "level_regime", "window", "mean_return", "win_rate", "count"]
-
-    if dispersion_df.empty or market_df.empty:
-        return pd.DataFrame(columns=output_cols)
-
-    valid = dispersion_df.dropna(subset=["regime", "level_regime"]).copy()
-    if valid.empty:
-        return pd.DataFrame(columns=output_cols)
-
-    # Composite state for transition detection
-    valid = valid.copy()
-    valid["_composite"] = valid["regime"].astype(str) + "_" + valid["level_regime"].astype(str)
-    transitions = valid[valid["_composite"] != valid["_composite"].shift(1)]
-
-    if transitions.empty:
-        return pd.DataFrame(columns=output_cols)
-
-    # Align market ratio by date
-    mkt = market_df.set_index("date")["ratio"] if "date" in market_df.columns else market_df["ratio"]
-
-    rows = []
-    for w in windows:
-        for _, event in transitions.iterrows():
-            event_date = event["date"]
-            if event_date not in mkt.index:
-                continue
-            event_idx = mkt.index.get_loc(event_date)
-            fwd_idx = event_idx + w
-            if fwd_idx >= len(mkt):
-                continue
-            fwd_return = mkt.iloc[fwd_idx] - mkt.iloc[event_idx]
-            rows.append({
-                "regime": event["regime"],
-                "level_regime": event["level_regime"],
-                "window": w,
-                "forward_return": fwd_return,
-            })
-
-    if not rows:
-        return pd.DataFrame(columns=output_cols)
-
-    detail = pd.DataFrame(rows)
-    result = detail.groupby(["regime", "level_regime", "window"]).agg(
-        mean_return=("forward_return", "mean"),
-        win_rate=("forward_return", lambda x: (x > 0).mean()),
-        count=("forward_return", "count"),
-    ).reset_index()
-
-    return result
+    """Compatibility API. mean_return is a decimal breadth difference, not a price return."""
+    changes = calculate_market_breadth_changes(dispersion_df, market_df, windows)
+    return changes.rename(columns={"mean_change": "mean_return"})
 
 
 def calculate_sector_edge(
     dispersion_df: pd.DataFrame,
     sector_data: Dict[str, pd.DataFrame],
-    window: int = 10,
+    window: int = SECTOR_WINDOW,
 ) -> pd.DataFrame:
-    """Calculate sector-level performance after regime transitions.
-
-    Args:
-        dispersion_df: Output of calculate_sector_dispersion().
-        sector_data: Dict mapping sector keys to DataFrames with 'date' and 'ma_10'.
-        window: Forward window in trading days.
-
-    Returns:
-        DataFrame with columns: sector_key, regime, level_regime, mean_change, win_rate, count.
-    """
-    output_cols = ["sector_key", "regime", "level_regime", "mean_change", "win_rate", "count"]
-
-    if dispersion_df.empty:
-        return pd.DataFrame(columns=output_cols)
-
-    valid = dispersion_df.dropna(subset=["regime", "level_regime"]).copy()
-    if valid.empty:
-        return pd.DataFrame(columns=output_cols)
-
-    valid["_composite"] = valid["regime"].astype(str) + "_" + valid["level_regime"].astype(str)
-    transitions = valid[valid["_composite"] != valid["_composite"].shift(1)]
-
-    if transitions.empty:
-        return pd.DataFrame(columns=output_cols)
-
-    sec_keys = [k for k in sector_data if k.startswith("sec_")]
-
-    rows = []
-    for sec_key in sec_keys:
-        sec_df = sector_data[sec_key]
-        if sec_df.empty or "ma_10" not in sec_df.columns:
+    """Mean decimal change in sector 10MA breadth over the next window observations."""
+    summaries = []
+    for key, frame in sorted(sector_data.items()):
+        if not key.startswith("sec_") or frame.empty or "ma_10" not in frame:
             continue
-        sec_ma = sec_df.set_index("date")["ma_10"] if "date" in sec_df.columns else sec_df["ma_10"]
+        sector = frame.set_index("date") if "date" in frame else frame
+        samples = breadth_observations(dispersion_df, sector["ma_10"], (window,))
+        summary = summarize_breadth(samples)
+        if not summary.empty:
+            summaries.append(summary.assign(sector_key=key))
 
-        for _, event in transitions.iterrows():
-            event_date = event["date"]
-            if event_date not in sec_ma.index:
-                continue
-            event_idx = sec_ma.index.get_loc(event_date)
-            fwd_idx = event_idx + window
-            if fwd_idx >= len(sec_ma):
-                continue
-            if pd.isna(sec_ma.iloc[event_idx]) or pd.isna(sec_ma.iloc[fwd_idx]):
-                continue
-            change = sec_ma.iloc[fwd_idx] - sec_ma.iloc[event_idx]
-            rows.append({
-                "sector_key": sec_key,
-                "regime": event["regime"],
-                "level_regime": event["level_regime"],
-                "change": change,
-            })
-
-    if not rows:
-        return pd.DataFrame(columns=output_cols)
-
-    detail = pd.DataFrame(rows)
-    result = detail.groupby(["sector_key", "regime", "level_regime"]).agg(
-        mean_change=("change", "mean"),
-        win_rate=("change", lambda x: (x > 0).mean()),
-        count=("change", "count"),
-    ).reset_index()
-
-    return result
+    columns = ["sector_key", "regime", "level_regime", "mean_change", "win_rate", "count"]
+    if not summaries:
+        return pd.DataFrame(columns=columns)
+    return pd.concat(summaries, ignore_index=True)[columns]

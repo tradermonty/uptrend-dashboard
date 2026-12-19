@@ -7,7 +7,8 @@ load_dotenv()
 
 from src.data_loader import cached_load_sector_data
 from src.indicator_calculator import (
-    calculate_forward_returns,
+    SECTOR_WINDOW,
+    calculate_market_breadth_changes,
     calculate_sector_dispersion,
     calculate_sector_edge,
     detect_dispersion_signals,
@@ -16,10 +17,11 @@ from src.chart_builder import build_dispersion_chart, build_regime_timeline_char
 from src.kpi_cards import KpiCard, regime_card, render_kpi_cards
 from src.mobile_ui import display_years, inject_mobile_css, is_mobile_client, mobile_columns, show_chart
 from src.data_processor import (
+    MIN_EDGE_EVENTS,
     build_sector_ranking_table,
+    can_rank_by_history,
     default_start_date,
     filter_by_date_range,
-    style_status_row,
 )
 
 st.set_page_config(page_title="Dispersion Monitor", page_icon="📡", layout="wide")
@@ -74,8 +76,8 @@ if valid_df.empty:
 # === Valid data — normal processing ===
 signals = detect_dispersion_signals(dispersion_df)
 market_df = sector_data.get("all")
-forward_stats = (
-    calculate_forward_returns(dispersion_df, market_df)
+market_changes = (
+    calculate_market_breadth_changes(dispersion_df, market_df)
     if market_df is not None and not market_df.empty
     else None
 )
@@ -157,42 +159,66 @@ st.subheader("Sector Ranking")
 if not current_available:
     st.info("Current regime-based sector ranking is unavailable until all sectors report.")
 else:
-    if current_regime == "converged" and current_level == "low":
-        st.caption("CAPITULATION regime: Ranked by historical recovery leaders")
-    elif current_regime == "diverged":
-        st.caption("DIVERGENCE regime: Ranked by historical defensive leaders")
-    else:
-        st.caption("NORMAL regime: Ranked by current ratio")
-
     ranking = build_sector_ranking_table(sector_data, current_regime, current_level, sector_edge)
     if not ranking.empty:
+        if can_rank_by_history(ranking, current_regime):
+            st.caption("Ranked by mean change in sector 10MA breadth.")
+        elif current_regime in ("converged", "diverged"):
+            st.caption(
+                f"Ranked by current ratio. Historical ranking requires at least {MIN_EDGE_EVENTS} "
+                "completed events for every sector in this regime and level."
+            )
+        else:
+            st.caption("Ranked by current ratio in the normal regime.")
+        st.caption(
+            f"Mean Δ is the change in sector 10MA breadth after {SECTOR_WINDOW} more sector "
+            "observations, in percentage points (pp). Positive share counts increases. "
+            f"Low support means fewer than {MIN_EDGE_EVENTS} events. "
+            "These in-sample windows can overlap."
+        )
+        ranking["Mean Δ (pp)"] = 100 * ranking.pop("Historical Edge")
         st.dataframe(
-            ranking.style
-            .format({
+            ranking.style.format({
                 "Current Ratio": "{:.1%}",
                 "10MA": "{:.1%}",
-                "Historical Edge": lambda x: f"{x:+.4f}" if x is not None and x == x else "N/A",
-            }),
+                "Mean Δ (pp)": "{:+.2f}",
+                "Positive share": "{:.1%}",
+            }, na_rep="N/A"),
             width="stretch",
             hide_index=True,
-            column_order=mobile_columns(ranking.columns, is_mobile_client()),
+            column_order=mobile_columns(
+                ranking.columns, is_mobile_client(),
+                keep=("Sector", "Current Ratio", "Events", "Positive share", "Support", "Mean Δ (pp)"),
+            ),
         )
 
 # --- 5. Historical Stats (Expander) ---
-with st.expander("Historical Stats (Regime Transition Events)"):
-    if forward_stats is not None and not forward_stats.empty:
-        st.caption("Samples are regime transition days only (consecutive same-regime days count as 1 event)")
+with st.expander("Market breadth changes after regime transitions"):
+    if market_changes is not None and not market_changes.empty:
+        st.caption(
+            "Mean Δ measures the change in the raw market uptrend ratio. "
+            "A move from 0.20 to 0.25 adds 5 percentage points (pp). "
+            "Price returns are not measured. Horizons count market observations."
+        )
+        st.caption(
+            "Both tables use all history, regardless of chart dates. Events include the first "
+            "complete state and subsequent confirmed regime or level changes. Positive share "
+            "counts increases. Overlapping windows make event counts a rough guide to support, "
+            f"not independent trials. Low support means fewer than {MIN_EDGE_EVENTS} events."
+        )
+        table = market_changes.rename(columns={
+            "regime": "Regime", "level_regime": "Level", "window": "Observations ahead",
+            "mean_change": "Mean Δ (pp)", "win_rate": "Positive share", "count": "Events",
+        })
+        table["Mean Δ (pp)"] *= 100
+        table["Support"] = table["Events"].ge(MIN_EDGE_EVENTS).map({True: "Meets minimum", False: "Low"})
         st.dataframe(
-            forward_stats.style.format({
-                "mean_return": "{:+.4f}",
-                "win_rate": "{:.1%}",
-                "count": "{:.0f}",
-            }),
+            table.style.format({"Mean Δ (pp)": "{:+.2f}", "Positive share": "{:.1%}"}),
             width="stretch",
             hide_index=True,
         )
     else:
-        st.info("Forward return stats will appear once enough data accumulates.")
+        st.info("Market breadth changes will appear once outcomes are available.")
 
 # --- 6. Regime Action Guide ---
 st.subheader("Regime Action Guide")
@@ -203,9 +229,9 @@ _REGIME_GUIDE = {
         "label": "Converged + Low (Capitulation)",
         "type": "success",
         "actions": [
-            "Watch for reversal candidates — historically strong bounce zone",
+            "Check for a reversal in market breadth",
             "Avoid initiating new short positions",
-            "Prioritize sector_edge top-ranked sectors for early entry",
+            "Compare event counts before interpreting sector differences",
             "Position sizing: start small, scale in on confirmation",
         ],
     },
@@ -243,7 +269,7 @@ _REGIME_GUIDE = {
             "Tighten new long entry criteria — selectivity over aggression",
             "Reduce position sizes or add hedges",
             "Favor defensive sectors and relative strength leaders",
-            "Energy & Utilities have historically tended to outperform in this regime",
+            "Check whether relative strength persists as participation changes",
         ],
     },
 }
