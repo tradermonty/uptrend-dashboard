@@ -1646,17 +1646,21 @@ Also: `test_data_loader.py` `test_load_constituents` / `test_load_constituents_e
 | Fixture | Type | Description |
 |---------|------|-------------|
 | `tmp_db` | `str` | Temporary DB path using `tmp_path` |
+| `synthetic_app` | guard | Clear Streamlit data caches before and after each synthetic AppTest and fail on DB access, including caught exceptions |
+| `overview_data` | `Dict[str, DataFrame]` | Synthetic market and sectors for landing-page links and S&P 500 overlay tests |
 | `sample_raw_df` | `DataFrame` | 20-row sample with date, count, total |
 | `sample_calculated_df` | `DataFrame` | DataFrame with calculate_indicators applied (no signals) |
 | `sample_all_data` | `Dict[str, DataFrame]` | Data for all 12 categories |
 | `sample_industry_data` | `Dict[str, DataFrame]` | Data for 3 industry worksheets (v4.0) |
 | `sample_all_data_with_industries` | `Dict[str, DataFrame]` | sample_all_data + 3 industry entries (v4.0) |
 
+Issue #33: detail navigation starts at the registered overview and verifies that it renders without warnings or exceptions before changing pages. Its fixtures supply market, sector, industry, constituent and manifest data independently of `DB_PATH`. The same navigation must leave missing, empty and legacy database targets unchanged. DB integration tests, including the About page example backed by an explicit temporary DB, run outside the synthetic guard.
+
 ### 9.4 Mock Targets
 
 | Mock Target | Reason |
 |-------------|--------|
-| `sqlite3.connect` | Direct mocking not needed since test uses `tmp_path` temporary DB |
+| `DBClient.__init__`, `sqlite3.connect` | Block access in synthetic AppTests. DB integration tests use `tmp_path` temporary databases. |
 | `streamlit` (st) | Testing `st.cache_data` |
 | `requests.Session.get` | Mocking Finviz API responses (Phase 3: data_collector tests) |
 

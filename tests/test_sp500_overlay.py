@@ -115,19 +115,14 @@ class TestBuildMarketChart:
 
 class TestUptrendRatioPage:
 
-    @pytest.fixture(autouse=True)
-    def _fresh_cache(self):
-        import streamlit as st
-        st.cache_data.clear()  # the price CSV is cached across pages and tests
-        yield
-        st.cache_data.clear()
-
-    def test_page_draws_the_price_panel(self, tmp_path, monkeypatch):
+    def test_page_draws_the_price_panel(self, tmp_path, monkeypatch, overview_data):
         from streamlit.testing.v1 import AppTest
-        from src.data_loader import load_sector_data
-        dates = load_sector_data()["all"]["date"].tail(30)
+        dates = overview_data["all"]["date"]
         path = tmp_path / "prices.csv"
-        pd.DataFrame({"Date": dates.dt.strftime("%Y-%m-%d"), "S&P500_Price": range(500, 530)}).to_csv(path, index=False)
+        pd.DataFrame({
+            "Date": dates.dt.strftime("%Y-%m-%d"),
+            "S&P500_Price": range(500, 500 + len(dates)),
+        }).to_csv(path, index=False)
         monkeypatch.setenv("SP500_PRICE_CSV", str(path))
         app = AppTest.from_file(str(ROOT / "views/0_Uptrend_Ratio.py"), default_timeout=30).run()
         assert not app.exception
@@ -136,7 +131,7 @@ class TestUptrendRatioPage:
         assert spec["layout"]["yaxis"]["type"] == "log"
         assert spec["layout"]["title"]["text"] == "US Market Uptrend Ratio"
 
-    def test_page_works_without_the_price_source(self, monkeypatch):
+    def test_page_works_without_the_price_source(self, monkeypatch, overview_data):
         from streamlit.testing.v1 import AppTest
         monkeypatch.setenv("SP500_PRICE_CSV", "")
         app = AppTest.from_file(str(ROOT / "views/0_Uptrend_Ratio.py"), default_timeout=30).run()

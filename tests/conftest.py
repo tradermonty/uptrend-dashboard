@@ -14,6 +14,31 @@ def _no_sp500_network(monkeypatch):
 
 
 @pytest.fixture
+def synthetic_app(mocker):
+    """Keep synthetic AppTests independent of both SQLite and earlier page runs."""
+    import streamlit as st
+
+    # Streamlit captures script exceptions, and a later page switch can hide
+    # them. Check the calls again at teardown even if the test passed.
+    guards = [
+        mocker.patch(target, side_effect=AssertionError(f"Unexpected {target} in synthetic AppTest"))
+        for target in ("src.db_client.DBClient.__init__", "sqlite3.connect")
+    ]
+    st.cache_data.clear()
+    yield
+    st.cache_data.clear()
+    for guard in guards:
+        guard.assert_not_called()
+
+
+@pytest.fixture
+def overview_data(synthetic_app, sample_all_data, mocker):
+    """The landing page needs market and sector data before it renders links or charts."""
+    mocker.patch("src.data_loader.cached_load_sector_data", return_value=sample_all_data)
+    return sample_all_data
+
+
+@pytest.fixture
 def tmp_db(tmp_path):
     """Temporary database path for testing."""
     return str(tmp_path / "test_uptrend.db")

@@ -13,6 +13,7 @@ from streamlit.testing.v1 import AppTest
 from src.constants import SECTORS
 from src.indicator_calculator import calculate_indicators
 
+pytestmark = pytest.mark.usefixtures("synthetic_app")
 ROOT = Path(__file__).resolve().parents[1]
 
 

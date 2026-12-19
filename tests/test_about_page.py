@@ -187,7 +187,7 @@ class TestAboutPageRegistration:
         assert "1,234" in body and "5,678" in body and "Nov 25, 2026" in body
         assert "What is the Uptrend Ratio?" in body
 
-    def test_uptrend_ratio_page_links_here(self):
+    def test_uptrend_ratio_page_links_here(self, overview_data):
         """Through the real router, the landing page shows a link to the About page."""
         from streamlit.testing.v1 import AppTest
         app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
@@ -196,8 +196,9 @@ class TestAboutPageRegistration:
         assert any(link.page.endswith("About_Uptrend_Ratio") or ABOUT_PAGE in link.page for link in links), \
             [(link.label, link.page) for link in links]
 
-    def test_page_run_on_its_own_skips_the_link(self):
+    def test_page_run_on_its_own_skips_the_link(self, overview_data):
         from streamlit.testing.v1 import AppTest
         app = AppTest.from_file(str(ROOT / "views/0_Uptrend_Ratio.py"), default_timeout=30).run()
         assert not app.exception
+        assert not app.warning
         assert not app.get("page_link")

@@ -30,7 +30,7 @@ def test_no_valid_dates_has_no_bounds():
 
 
 @pytest.fixture(params=['sector', 'industry', 'cross'])
-def comparison(request, mocker):
+def comparison(request, mocker, synthetic_app):
     kind = request.param
     if kind == 'sector':
         keys, display = SECTORS[:2], get_sector_display_name

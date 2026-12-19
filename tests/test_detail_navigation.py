@@ -1,7 +1,9 @@
 """Issue #12: real-page selectors must honor pending drilldown intent."""
 
 import json
+from contextlib import closing
 from pathlib import Path
+from sqlite3 import connect as create_sentinel_db
 from types import SimpleNamespace
 
 import pandas as pd
@@ -19,7 +21,7 @@ PAGES = ["1_Sector_Detail.py", "3_Industry_Detail.py", "5_Industry_Heatmap.py"]
 
 
 @pytest.fixture
-def loaded_data(mocker):
+def loaded_data(synthetic_app, mocker):
     dates = pd.bdate_range("2024-01-02", periods=30)
     def calculated(count):
         return calculate_indicators(pd.DataFrame({"date": dates, "count": count, "total": 500}))
@@ -27,7 +29,13 @@ def loaded_data(mocker):
     data.update({"sec_healthcare": calculated(150), "sec_technology": calculated(250),
                  "ind_biotechnology": calculated(50), "ind_semiconductors": calculated(200),
                  "ind_banksregional": calculated(100)})
+    # Keep the overview populated even when a detail test removes destinations.
+    sectors = {key: data[key] for key in ["all", *SECTORS]}
+    mocker.patch("src.data_loader.cached_load_sector_data", return_value=sectors)
     mocker.patch("src.data_loader.cached_load_all_data", return_value=data)
+    mocker.patch("src.data_loader.cached_load_constituents", return_value=pd.DataFrame())
+    mocker.patch("src.data_loader.cached_load_all_constituents", return_value=pd.DataFrame())
+    mocker.patch("src.data_loader.cached_load_manifest", return_value=None)
     return data
 
 
@@ -35,6 +43,9 @@ def detail_app(default="3_Industry_Detail.py"):
     # Start from the actual multipage entrypoint so registration and page
     # revisits use the production context across supported AppTest versions.
     app = AppTest.from_file(ROOT / "app.py", default_timeout=20).run()
+    assert not app.exception
+    assert not app.warning
+    assert kpi_cards(app)["Current Ratio"] == "20.0%"
     return app.switch_page(f"views/{default}")
 
 
@@ -67,6 +78,31 @@ def assert_industry(app, sector, industry, ratio):
     assert chart["layout"]["title"]["text"] == f"{industry} Uptrend Ratio"
     assert any(x.proto.label == f"Download {industry} Time Series" for x in app.get("download_button"))
     assert "selected_industry" not in app.session_state
+
+
+@pytest.mark.parametrize("state", ["missing", "empty", "legacy"])
+def test_navigation_leaves_db_path_untouched(loaded_data, tmp_path, monkeypatch, state):
+    target = tmp_path / "sentinel.db"
+    if state == "empty":
+        target.touch()
+    elif state == "legacy":
+        # Only the test setup uses the original connect function. App code
+        # sees the guard, including when a loader fails during a rerun.
+        with closing(create_sentinel_db(target)) as db:
+            db.execute("CREATE TABLE uptrend_raw (date TEXT, worksheet TEXT, "
+                       "count INTEGER, total INTEGER, PRIMARY KEY (date, worksheet))")
+            db.execute("INSERT INTO uptrend_raw VALUES ('2024-01-02', 'all', 1, 2)")
+            db.commit()
+
+    before = target.read_bytes() if target.exists() else None
+    monkeypatch.setenv("DB_PATH", str(target))
+    app = detail_app()
+    app.session_state["selected_industry"] = "ind_semiconductors"
+    app.run()
+    assert_industry(app, "Technology", "Semiconductors", "40.0%")
+    # The schema is part of the byte comparison, including any new index.
+    assert (target.read_bytes() if target.exists() else None) == before
+    assert not list(tmp_path.glob("sentinel.db-*"))
 
 
 def test_healthcare_filter_cannot_swallow_semiconductor_target(loaded_data, mocker):

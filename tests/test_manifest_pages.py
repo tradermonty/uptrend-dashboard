@@ -22,6 +22,7 @@ def test_sector_caption_counts_only_that_sectors_industries(loaded_data, mocker)
     mocker.patch("src.data_loader.cached_load_manifest", return_value=MANIFEST)
     app = detail_app("1_Sector_Detail.py").run()
     app = select_label(app, "Select Sector", "Technology")
+    assert not app.exception
     # Only ind_semiconductors of Technology's 12 industries is in this synthetic manifest;
     # the other sector's failure (ind_gold) is not counted here
     assert _captions(app) == [
@@ -31,7 +32,7 @@ def test_sector_caption_counts_only_that_sectors_industries(loaded_data, mocker)
 def test_heatmap_caption_says_unpublished_run_failed(loaded_data, mocker):
     mocker.patch("src.data_loader.cached_load_manifest",
                  return_value={**MANIFEST, "data_published": False})
-    mocker.patch("src.data_loader.cached_load_all_constituents", return_value=None)
     app = detail_app("5_Industry_Heatmap.py").run()
+    assert not app.exception
     captions = _captions(app)
     assert captions == ["Collection 2026-11-20: run failed, data not published · 1 failed"]
