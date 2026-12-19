@@ -11,6 +11,7 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 
+from src.db_schema import initialize_empty
 from src.constants import CONSTITUENT_COLUMNS, INDUSTRIES, VALID_WORKSHEETS
 
 
@@ -51,20 +52,7 @@ class DBClient:
 
     def _init_tables(self) -> None:
         with self._connection() as conn:
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS uptrend_raw (
-                    date      TEXT    NOT NULL,
-                    worksheet TEXT    NOT NULL,
-                    count     INTEGER NOT NULL CHECK (count >= 0),
-                    total     INTEGER NOT NULL CHECK (total >= 0),
-                    CHECK (count <= total),
-                    PRIMARY KEY (date, worksheet)
-                )
-            """)
-            conn.execute("""
-                CREATE INDEX IF NOT EXISTS idx_uptrend_raw_worksheet
-                    ON uptrend_raw (worksheet, date)
-            """)
+            initialize_empty(conn)
 
     @staticmethod
     def _ensure_constituents_table(conn) -> None:
