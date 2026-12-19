@@ -127,18 +127,11 @@ class TestImportExcel:
 
         assert not Path(tmp_db).exists()
 
-    def test_invalid_count_total_rows_are_dropped(self, excel_with_invalid_counts, tmp_db):
-        """Non-integer/negative/count>total rows should be excluded from import."""
-        result = import_excel(excel_with_invalid_counts, db_path=tmp_db)
-        assert result["all"] == 1
-
-        conn = sqlite3.connect(tmp_db)
-        cursor = conn.execute(
-            "SELECT date, count, total FROM uptrend_raw WHERE worksheet='all' ORDER BY date"
-        )
-        rows = cursor.fetchall()
-        conn.close()
-        assert rows == [("2024-01-05", 80, 100)]
+    def test_invalid_count_total_rejects_whole_sheet(self, excel_with_invalid_counts, tmp_db):
+        """A fractional value invalidates the sheet, including later valid rows."""
+        with pytest.raises(ValueError, match="Sheet all, row 2: Count"):
+            import_excel(excel_with_invalid_counts, db_path=tmp_db)
+        assert not Path(tmp_db).exists()
 
     def test_import_industry_sheet(self, tmp_path, tmp_db):
         """Industry worksheet names (ind_*) should be accepted."""
