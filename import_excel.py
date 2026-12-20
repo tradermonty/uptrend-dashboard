@@ -1,17 +1,40 @@
 """Excel to SQLite import tool for uptrend dashboard."""
 
 import argparse
+from contextlib import closing
 import logging
 import re
 from datetime import date, datetime
 from typing import Dict, List, Optional
 
 import pandas as pd
+from openpyxl import load_workbook
 
 from src.constants import VALID_WORKSHEETS
 from src.db_client import DBClient
 
 logger = logging.getLogger(__name__)
+
+
+def _read_sheets(filepath):
+    """Avoid pandas Excel parsing that can coalesce True/False with 1/0."""
+    frames = {}
+    with closing(load_workbook(filepath, read_only=True, data_only=True, keep_links=False)) as book:
+        for sheet in book.worksheets:
+            sheet.reset_dimensions()
+            rows = sheet.iter_rows(values_only=True)
+            header = next(rows, ())
+            # Keep the first occurrence of each field, including on ragged rows.
+            positions = {
+                name: header.index(name)
+                for name in ("Date", "Count", "Total") if name in header
+            }
+            columns = {name: [] for name in positions}
+            for row in rows:
+                for name, index in positions.items():
+                    columns[name].append(row[index] if index < len(row) else None)
+            frames[sheet.title] = pd.DataFrame(columns, dtype=object)
+    return frames
 
 
 def import_excel(
@@ -31,10 +54,7 @@ def import_excel(
     Returns:
         Dict mapping sheet name to number of imported rows.
     """
-    # Keep Excel cell types and numeric text intact until field-specific validation.
-    all_sheets = pd.read_excel(
-        filepath, sheet_name=None, engine="openpyxl", dtype=object, keep_default_na=False,
-    )
+    all_sheets = _read_sheets(filepath)
     client = None
     result = {}
 

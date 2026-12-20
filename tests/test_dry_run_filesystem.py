@@ -101,7 +101,7 @@ def test_bulk_preview_status_and_no_mutation(target, tmp_path, mocker, offline, 
 def workbook(mocker):
     sheets = {'all': pd.DataFrame({'Date': ['2026-11-13', 'bad-date', None, '2026-11-12'],
                                   'Count': [1, 2, 3, 1.5], 'Total': [5, 5, 5, 5]})}
-    mocker.patch('import_excel.pd.read_excel', return_value=sheets)
+    mocker.patch('import_excel._read_sheets', return_value=sheets)
     return sheets
 
 
@@ -113,7 +113,7 @@ def test_excel_preview_preserves_target_and_valid_counts(target, tmp_path, workb
 
 def test_excel_parsing_failure_preserves_target(target, tmp_path, mocker):
     before = snapshot(tmp_path)
-    mocker.patch('import_excel.pd.read_excel', side_effect=ValueError('invalid workbook'))
+    mocker.patch('import_excel._read_sheets', side_effect=ValueError('invalid workbook'))
     with pytest.raises(ValueError, match='invalid workbook'):
         excel.import_excel('synthetic.xlsx', db_path=str(target), dry_run=True)
     assert snapshot(tmp_path) == before
