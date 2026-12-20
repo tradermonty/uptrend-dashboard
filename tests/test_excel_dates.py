@@ -5,7 +5,7 @@ from contextlib import closing
 from datetime import date, datetime
 
 import pytest
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 from openpyxl.utils.datetime import CALENDAR_MAC_1904, CALENDAR_WINDOWS_1900
 
 from import_excel import import_excel
@@ -73,3 +73,19 @@ def test_invalid_text_is_skipped_with_source_row(tmp_path, caplog):
     source = make_book(tmp_path, ["2/30/2024", "2024-02-29"])
     assert import_excel(source, str(tmp_path / "calendar.db"), dry_run=True) == {"all": 1}
     assert "Sheet all, row 2: skipping invalid Date text" in caplog.text
+
+
+@pytest.mark.parametrize("cell", ["B3", "C3"])
+@pytest.mark.parametrize("preview", [True, False])
+def test_excel_error_cannot_hide_raw_date(tmp_path, cell, preview):
+    source = make_book(tmp_path, ["2024-01-01", 45292])
+    book = load_workbook(source)
+    book.active[cell] = "#DIV/0!"
+    assert book.active[cell].data_type == "e"
+    book.save(source)
+    db = tmp_path / "existing.db"
+    DBClient(str(db)).upsert_raw_data("2024-01-01", "all", 7, 13)
+    before = db.read_bytes()
+    with pytest.raises(ValueError, match="Sheet all, row 3: invalid Date"):
+        import_excel(source, str(db), dry_run=preview)
+    assert db.read_bytes() == before

@@ -53,8 +53,8 @@ def import_excel(
 
         df = df[["Date", "Count", "Total"]].copy()
 
-        # Drop rows with empty/null dates or Count/Total
-        df = df.dropna(subset=["Date", "Count", "Total"])
+        # Count/Total errors must not hide an unsupported date.
+        df = df.dropna(subset=["Date"])
         df = df[df["Date"].astype(str).str.strip() != ""]
 
         # Validate the original cells before timestamp conversion.
