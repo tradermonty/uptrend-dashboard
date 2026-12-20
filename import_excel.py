@@ -3,6 +3,8 @@
 import argparse
 from contextlib import closing
 import logging
+import re
+from datetime import date, datetime
 from typing import Dict, List, Optional
 
 import pandas as pd
@@ -79,8 +81,8 @@ def import_excel(
         df = df.dropna(subset=["Date"])
         df = df[df["Date"].astype(str).str.strip() != ""]
 
-        # Convert dates to YYYY-MM-DD
-        df["Date"] = pd.to_datetime(df["Date"], format="mixed", dayfirst=False, errors="coerce")
+        # Validate the original cells before timestamp conversion.
+        df["Date"] = _calendar_dates(df["Date"], sheet_name)
         df = df.dropna(subset=["Date"])
 
         # Validate every dated row (even one superseded by a later duplicate)
@@ -110,6 +112,42 @@ def import_excel(
         )
 
     return result
+
+
+def _calendar_dates(values: pd.Series, sheet: str) -> pd.Series:
+    """Normalize calendar dates without interpreting a raw number as a timestamp."""
+    days = []
+    first_row = {}
+    for index, value in values.items():
+        row = index + 2
+        if isinstance(value, date):
+            # Includes datetimes decoded from genuine Excel date cells by openpyxl.
+            day = value.date() if isinstance(value, datetime) else value
+        elif not isinstance(value, str) or re.fullmatch(r"[+-]?\d+(?:\.\d+)?", value.strip()):
+            raise ValueError(
+                f"Sheet {sheet}, row {row}: invalid Date. Use a date-formatted Excel cell "
+                "or YYYY-MM-DD / M/D/YYYY text. Raw serial numbers and booleans are unsupported."
+            )
+        else:
+            text = value.strip()
+            try:
+                if re.fullmatch(r"\d{4}-\d{2}-\d{2}(?:[T ].+)?", text):
+                    day = datetime.fromisoformat(text).date()
+                else:
+                    day = datetime.strptime(text, "%m/%d/%Y").date()
+            except ValueError:
+                logger.warning("Sheet %s, row %d: skipping invalid Date text", sheet, row)
+                days.append(None)
+                continue
+        if day in first_row:
+            logger.warning(
+                "Sheet %s, row %d: duplicate Date %s (first row %d). Last accepted row wins.",
+                sheet, row, day, first_row[day],
+            )
+        else:
+            first_row[day] = row
+        days.append(day)
+    return pd.to_datetime(pd.Series(days, index=values.index, dtype=object))
 
 
 def main():
