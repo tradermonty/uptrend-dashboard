@@ -99,8 +99,8 @@ def test_bulk_preview_status_and_no_mutation(target, tmp_path, mocker, offline, 
 
 @pytest.fixture
 def workbook(mocker):
-    sheets = {'all': pd.DataFrame({'Date': ['2026-11-13', 'bad-date', None, '2026-11-12'],
-                                  'Count': [1, 2, 3, 1.5], 'Total': [5, 5, 5, 5]})}
+    sheets = {'all': pd.DataFrame({'Date': ['2026-11-13', 'bad-date', None, ''],
+                                  'Count': [1, 2, 3, 1], 'Total': [5, 5, 5, 5]})}
     mocker.patch('import_excel._read_sheets', return_value=sheets)
     return sheets
 
