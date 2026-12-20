@@ -392,7 +392,7 @@ Data is read from raw data (Count, Total) stored in SQLite, derived indicators (
 │  import_excel.py     │ ← Excel → SQLite bulk import
 │  (CLI tool)          │
 └──────┬───────────────┘
-       │ pd.read_excel() + INSERT
+       │ openpyxl.load_workbook() + INSERT
        ▼
   data/uptrend.db
 ```
@@ -435,7 +435,7 @@ st.plotly_chart()                           ← Browser rendering
 
 Excel file (past Google Sheets export)
   │
-  │ import_excel.py → pd.read_excel()
+  │ import_excel.py → openpyxl.load_workbook()
   ▼
 Extract date, worksheet (=sheet name), count, total
   │
@@ -926,7 +926,7 @@ python import_excel.py data/export.xlsx --dry-run
 **Processing Flow:**
 
 ```
-1. Read all sheets from Excel file with pd.read_excel(sheet_name=None)
+1. Read all sheets from Excel file with openpyxl.load_workbook(read_only=True, data_only=True)
    → Get Dict[str, DataFrame]
 
 2. For each sheet:
@@ -945,8 +945,8 @@ python import_excel.py data/export.xlsx --dry-run
    and overwritten duplicates. Return a dict of distinct key counts by sheet.
 ```
 
-**Revision 2026-12-18 (#30).** Read cells with object dtype and automatic NA
-text conversion disabled. `src.excel_counts.validated_counts(count, total, sheet, row)`
+**Revision 2026-12-18 (#30).** Read original cell values directly with openpyxl and build object columns
+to keep booleans distinct from integers and preserve numeric text. `src.excel_counts.validated_counts(count, total, sheet, row)`
 returns exact native integers after validation. Signed decimal digit strings with
 optional surrounding whitespace and an optional all-zero fractional part use
 exact decimal parsing. A missing, non-finite, boolean, fractional, unsupported

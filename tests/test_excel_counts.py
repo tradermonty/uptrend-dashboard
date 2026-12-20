@@ -100,3 +100,22 @@ def test_earlier_successful_sheet_remains_committed(tmp_path):
         import_excel(path, str(db))
     with closing(sqlite3.connect(db)) as conn:
         assert conn.execute("SELECT worksheet, count FROM uptrend_raw").fetchall() == [("sec_technology", 4)]
+
+
+@pytest.mark.parametrize("field", ["Count", "Total"])
+@pytest.mark.parametrize("number", [0, 1])
+@pytest.mark.parametrize("preview", [True, False])
+def test_boolean_after_equal_integer_is_rejected(tmp_path, field, number, preview):
+    def pair(value):
+        return (value, 5) if field == "Count" else (0, value)
+
+    path = workbook(tmp_path, [
+        ["2024-01-01", *pair(number)],
+        ["2024-01-02", *pair(bool(number))],
+    ])
+    db = tmp_path / "existing.db"
+    DBClient(str(db)).upsert_raw_data("2024-01-01", "all", 2, 9)
+    before = db.read_bytes()
+    with pytest.raises(ValueError, match=f"Sheet all, row 3: {field}"):
+        import_excel(path, str(db), dry_run=preview)
+    assert db.read_bytes() == before
