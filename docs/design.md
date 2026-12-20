@@ -280,7 +280,7 @@ Each page gets a `<nav id="explainer-nav">` right after `<body>` with relative l
 - **DB CHECK constraints**: Added `CHECK (count >= 0)`, `CHECK (total >= 0)`, `CHECK (count <= total)` to `uptrend_raw` table definition
 - **Python-level validation**: Added `_coerce_whole_number()` (type coercion with bool rejection), `_validate_counts()` (non-negative, count <= total) to `DBClient`
 - **Bulk validation**: `upsert_bulk()` now validates missing columns, non-numeric, non-integer, negative, and count > total before DB write
-- **Import filtering**: `import_excel.py` drops non-integer and logically invalid (negative, count > total) rows with warnings instead of silently truncating
+- **Import validation (revised in #30)**: `import_excel.py` rejects the sheet on invalid Count or Total values in dated rows. See §4.5.
 - **Secret masking**: Added `mask_secrets()` function to sanitize `auth=` query params from logs/exceptions. Added `_safe_http_error()` to create sanitized HTTPError without URL leakage
 - **10MA display fix**: Changed `if status["ratio_10ma"]` to `if status["ratio_10ma"] is not None` to correctly display 0.0% instead of "N/A"
 - **External link security**: Added `rel="noopener noreferrer"` to Finviz link
@@ -399,7 +399,7 @@ Data is read from raw data (Count, Total) stored in SQLite, derived indicators (
 │  import_excel.py     │ ← Excel → SQLite bulk import
 │  (CLI tool)          │
 └──────┬───────────────┘
-       │ pd.read_excel() + INSERT
+       │ openpyxl.load_workbook() + INSERT
        ▼
   data/uptrend.db
 ```
@@ -442,11 +442,11 @@ st.plotly_chart()                           ← Browser rendering
 
 Excel file (past Google Sheets export)
   │
-  │ import_excel.py → pd.read_excel()
+  │ import_excel.py → openpyxl.load_workbook()
   ▼
 Extract date, worksheet (=sheet name), count, total
   │
-  │ db_client.upsert_raw_data()
+  │ db_client.upsert_bulk()
   ▼
 SQLite uptrend_raw table
 ```
@@ -936,26 +936,33 @@ python import_excel.py data/export.xlsx --dry-run
 **Processing Flow:**
 
 ```
-1. Read all sheets from Excel file with pd.read_excel(sheet_name=None)
+1. Read all sheets from Excel file with openpyxl.load_workbook(read_only=True, data_only=True)
    → Get Dict[str, DataFrame]
 
 2. For each sheet:
    a. Validate that sheet name is a valid worksheet value
    b. Extract Date, Count, Total columns
    c. Convert Date to YYYY-MM-DD format
-   d. Remove empty/invalid rows (null dates, non-numeric values)
-   e. Drop non-integer Count/Total rows (e.g., 1.5) with warning (v3.2)
-   f. Drop logically invalid rows (negative, count > total) with warning (v3.2)
+   d. Skip missing/unparseable dates
+   e. Validate Count and Total on every remaining row, including duplicates
+   f. Retain the final accepted row for each normalized date
 
-3. In a real import, initialize DBClient and bulk write with db_client.upsert_bulk(df)
-   → INSERT OR REPLACE overwrites existing data
-   → Dry-run skips DBClient construction entirely and returns the same filtered counts
+3. Write one batch per nonempty sheet with DBClient.upsert_bulk(df)
+   → INSERT OR REPLACE overwrites existing keys
+   → Dry-run never constructs DBClient and reports the same projected keys
 
-4. Display result report:
-   - Import row count per sheet
-   - Skipped row count (no date, etc.)
-   - Overwritten duplicate row count
+4. Log processed and accepted source rows, skipped dates, distinct keys
+   and overwritten duplicates. Return a dict of distinct key counts by sheet.
 ```
+
+**Revision 2026-12-18 (#30).** Read original cell values directly with openpyxl and build object columns
+to keep booleans distinct from integers and preserve numeric text. `src.excel_counts.validated_counts(count, total, sheet, row)`
+returns exact native integers after validation. Signed decimal digit strings with
+optional surrounding whitespace and an optional all-zero fractional part use
+exact decimal parsing. A missing, non-finite, boolean, fractional, unsupported
+or out-of-range value, or violation of `0 <= Count <= Total`, rejects the sheet
+before its batch starts. Earlier completed sheets remain committed. See the
+[operating procedure](operations/dry-run.md#excel-validation-and-counts).
 
 **Expected Excel File Format:**
 
@@ -1545,7 +1552,8 @@ Implemented with TDD. Tests are written first, and implementation is written to 
 | test_skip_empty_date_rows | Skip rows where Date is empty |
 | test_date_format_conversion | Dates stored as YYYY-MM-DD |
 | test_dry_run | Dry run does not write to DB |
-| test_invalid_count_total_rows_are_dropped | Non-integer/negative/count>total rows excluded (v3.2) |
+| test_invalid_count_total_rejects_whole_sheet | Fail before writing on an invalid count |
+| tests/test_excel_counts.py | Real workbooks, integer limits, diagnostics, sheet rollback boundary and preview/duplicate counts |
 | test_import_industry_sheet | ind_semiconductors sheet accepted (v4.0) |
 
 **test_integration.py (new in v2.2):**
@@ -2096,10 +2104,8 @@ Sheets whose names don't match a worksheet value are skipped (warning logged).
 | Case | Behavior |
 |------|----------|
 | Row with empty Date | Skip (warning logged) |
-| Non-numeric Count/Total | Skip (warning logged) |
-| Non-integer Count/Total (e.g., 1.5) | Drop row with warning (v3.2) |
-| Negative Count/Total | Drop row with warning (v3.2) |
-| Count > Total | Drop row with warning (v3.2) |
+| Invalid or missing Count/Total on a dated row | Reject sheet with sheet name, Excel row and reason. Stop processing. |
+| Repeated worksheet/date key | Validate each row, count overwritten duplicates and write the last one. |
 | Unknown sheet name | Skip (warning logged) |
 | File not found | Exit with error |
 | DB write failure | Transaction ROLLBACK, display error |
