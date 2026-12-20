@@ -72,10 +72,10 @@ def import_excel(
             logger.warning("Sheet %s missing required columns, skipping", sheet_name)
             continue
 
+        processed = len(df)
         df = df[["Date", "Count", "Total"]].copy()
 
-        processed = len(df)
-        # Missing counts on a dated observation must reach strict validation.
+        # Count/Total errors must not hide an unsupported date.
         df = df.dropna(subset=["Date"])
         df = df[df["Date"].astype(str).str.strip() != ""]
 
