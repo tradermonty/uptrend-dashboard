@@ -3,7 +3,7 @@
   "session_date": "2026-12-28",
   "scope": "all",
   "dry_run": false,
-  "generated_at": "2026-12-28T22:06:38.605950+00:00",
+  "generated_at": "2026-12-29T03:44:12.339817+00:00",
   "aborted": null,
   "coverage": {
     "expected": 161,
@@ -19,7 +19,7 @@
     "all": {
       "outcome": "persisted",
       "count": 451,
-      "total": 2739,
+      "total": 2738,
       "stored": true
     },
     "sec_basicmaterials": {
@@ -31,7 +31,7 @@
     "sec_communicationservices": {
       "outcome": "persisted",
       "count": 33,
-      "total": 107,
+      "total": 106,
       "stored": true
     },
     "sec_consumercyclical": {
@@ -531,7 +531,7 @@
     "ind_internetcontentinformation": {
       "outcome": "persisted",
       "count": 6,
-      "total": 23,
+      "total": 22,
       "stored": true
     },
     "ind_internetretail": {
