@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uptrend Ratio Explained: Dec 30, 2026</title>
+<script type="application/json" id="uptrend-facts">{"date": "2026-12-30", "ratio_pct": 14.7, "count": 401, "total": 2719, "score": 50.4}</script>
+<style>
+:root{
+  --bg:#f6f7f9;--card:#ffffff;--fg:#16191f;--muted:#5d6673;--line:#d5dae1;
+  --accent:#2563eb;--accent-soft:#bcd0fb;--cold:#dc4b3e;--cold-soft:rgba(220,75,62,.13);
+  --hot:#d98a00;--hot-soft:rgba(217,138,0,.14);--ma:#8a94a3;--good:#1f9d63;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1216;--card:#181c22;--fg:#e9edf2;--muted:#9aa4b2;--line:#2e3540;
+    --accent:#6ea0ff;--accent-soft:#2b3d63;--cold:#ff7a6e;--cold-soft:rgba(255,122,110,.16);
+    --hot:#f5b545;--hot-soft:rgba(245,181,69,.15);--ma:#7d8796;--good:#45c98c;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:20px 14px 32px}
+.date{color:var(--muted);font-size:.85rem;margin:0 0 6px}
+h1{font-size:1.65rem;line-height:1.25;margin:0 0 14px}
+h1 .big{color:var(--accent)}
+h2{font-size:1.1rem;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}
+.card p{margin:10px 0 0;font-size:.98rem}
+.small{font-size:.85rem;color:var(--muted)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit;fill:var(--fg)}
+svg .m{fill:var(--muted)}
+.track{fill:var(--line)}
+.fillA{fill:var(--accent)}
+.strokeA{stroke:var(--accent);fill:none}
+.ma{stroke:var(--ma);fill:none}
+.coldz{fill:var(--cold-soft)}
+.hotz{fill:var(--hot-soft)}
+.coldl{stroke:var(--cold)}
+.hotl{stroke:var(--hot)}
+.coldf{fill:var(--cold)}
+.grid{stroke:var(--line)}
+.axis{stroke:var(--muted)}
+.dotA{fill:var(--accent)}
+.dotO{fill:var(--card);stroke:var(--cold);stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:.82rem;color:var(--muted)}
+.sw{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--fg);font-weight:600}
+.sowhat{font-size:1.05rem;font-weight:600;margin:18px 0 8px}
+.note{font-size:.8rem;color:var(--muted);margin:0}
+</style>
+</head>
+<body><nav id="explainer-nav" style="font:13px/1.6 system-ui,sans-serif;padding:8px 16px;text-align:center;opacity:.85"><a href="https://uptrend-dashboard.streamlit.app/" style="color:inherit">← Dashboard</a> · <a href="../../index.html" style="color:inherit">All days</a> · <a href="../../latest/en.html" style="color:inherit">Latest</a> · <a href="2026-12-29-en.html" style="color:inherit">← Previous day</a> · <a href="2026-12-30-ja.html" style="color:inherit">日本語</a></nav>
+<main>
+
+<p class="date">Dec 30, 2026 · US stock market</p>
+<h1>Only <span class="big"><span data-fact="ratio_pct">14.7%</span></span> of US stocks are climbing right now: <span data-fact="count">401</span> out of 2,719.</h1>
+
+<!-- Panel 1: what the ratio is -->
+<section class="card">
+  <h2>The uptrend ratio is the share of stocks going up</h2>
+  <svg viewBox="0 0 340 86" role="img" aria-label="Bar from 0 to 100 percent, filled to 14.7 percent. The oversold line is at 9.7 percent and the overheated line is at 37 percent.">
+    <text x="57" y="14" font-size="12" font-weight="700" text-anchor="middle">today 14.7%</text>
+    <rect class="track" x="10" y="22" width="320" height="26" rx="6"/>
+    <rect class="fillA" x="10" y="22" width="47.04" height="26" rx="6"/>
+    <line class="coldl" x1="41.04" y1="18" x2="41.04" y2="52" stroke-width="2" stroke-dasharray="3 2"/>
+    <line class="hotl" x1="128.4" y1="18" x2="128.4" y2="52" stroke-width="2" stroke-dasharray="3 2"/>
+    <text x="41.04" y="65" font-size="10" class="m" text-anchor="middle">oversold 9.7%</text>
+    <text x="128.4" y="65" font-size="10" class="m" text-anchor="middle">overheated 37%</text>
+    <text x="10" y="82" font-size="10" class="m">0%</text>
+    <text x="330" y="82" font-size="10" class="m" text-anchor="end">100% of stocks</text>
+  </svg>
+  <p>Take every US stock the tool tracks and count the ones in an uptrend. Today the blue slice is small, but it sits above the oversold line.</p>
+</section>
+
+<!-- Panel 2: last ~6 weeks -->
+<section class="card">
+  <h2>Last six weeks: two dips, then a bounce</h2>
+  <svg viewBox="0 0 340 196" role="img" aria-label="Daily uptrend ratio from Nov 17 to Dec 30, 2026. It fell to 6.9 percent on Nov 20, rose to about 19 percent, dipped to 8.3 percent on Dec 15, and was 14.7 percent on Dec 30.">
+    <rect class="hotz" x="30" y="20" width="300" height="12"/>
+    <rect class="coldz" x="30" y="141.2" width="300" height="38.8"/>
+    <line class="grid" x1="30" y1="140" x2="330" y2="140"/>
+    <line class="grid" x1="30" y1="100" x2="330" y2="100"/>
+    <line class="grid" x1="30" y1="60" x2="330" y2="60"/>
+    <line class="axis" x1="30" y1="180" x2="330" y2="180"/>
+    <line class="hotl" x1="30" y1="32" x2="330" y2="32" stroke-dasharray="4 3"/>
+    <line class="coldl" x1="30" y1="141.2" x2="330" y2="141.2" stroke-dasharray="4 3"/>
+    <text x="24" y="183" font-size="10" class="m" text-anchor="end">0%</text>
+    <text x="24" y="143" font-size="10" class="m" text-anchor="end">10%</text>
+    <text x="24" y="103" font-size="10" class="m" text-anchor="end">20%</text>
+    <text x="24" y="63" font-size="10" class="m" text-anchor="end">30%</text>
+    <text x="24" y="23" font-size="10" class="m" text-anchor="end">40%</text>
+    <text x="326" y="29.5" font-size="9" class="m" text-anchor="end">overheated zone (37%+)</text>
+    <text x="326" y="176" font-size="9" class="m" text-anchor="end">oversold zone (below 9.7%)</text>
+    <polyline class="ma" stroke-width="2" stroke-dasharray="5 3" points="30,93.2 40.3,97.6 50.7,102 61,107.2 71.4,112.4 81.7,116.8 92.1,120.8 102.4,123.2 112.8,126.4 123.1,127.6 133.4,126 143.8,124.8 154.1,121.6 164.5,116.8 174.8,114 185.2,112.4 195.5,114 205.9,116.4 216.2,118.4 226.6,121.2 236.9,124.4 247.2,126.8 257.6,127.6 267.9,128.4 278.3,129.2 288.6,129.2 299,126.4 309.3,124 319.7,121.6 330,119.2"/>
+    <polyline class="strokeA" stroke-width="3" stroke-linejoin="round" points="30,122.8 40.3,122 50.7,140.8 61,152.4 71.4,134 81.7,127.2 92.1,124 102.4,113.6 112.8,120 123.1,118.8 133.4,108.4 143.8,108 154.1,109.6 164.5,104.4 174.8,106 185.2,112 195.5,137.2 205.9,138.8 216.2,140.4 226.6,146.8 236.9,141.6 247.2,128.8 257.6,118.8 267.9,115.2 278.3,113.2 288.6,112.8 299,108.4 309.3,114 319.7,116 330,121.2"/>
+    <circle class="coldf" cx="61" cy="152.4" r="4"/>
+    <text x="67" y="163" font-size="10" font-weight="600">6.9% · Nov 20</text>
+    <circle class="coldf" cx="226.6" cy="146.8" r="4"/>
+    <text x="226.6" y="162" font-size="10" font-weight="600" text-anchor="middle">8.3% · Dec 15</text>
+    <circle class="dotA" cx="330" cy="121.2" r="5"/>
+    <text x="330" y="137" font-size="11" font-weight="700" text-anchor="end">today 14.7%</text>
+    <text x="30" y="194" font-size="10" class="m">Nov 17</text>
+    <text x="330" y="194" font-size="10" class="m" text-anchor="end">Dec 30</text>
+  </svg>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--accent)"></span>daily ratio</span>
+    <span><span class="sw" style="background:var(--ma)"></span>10-day average</span>
+  </div>
+  <p>It touched the oversold zone twice and climbed back out both times. The tool currently labels the trend <b>up</b>.</p>
+</section>
+
+<!-- Panel 3: long history -->
+<section class="card">
+  <h2>Compared with the past: on the low side</h2>
+  <svg viewBox="0 0 340 196" role="img" aria-label="Weekly uptrend ratio from August 2023 to December 2026. Highest 44.3 percent, lowest 1.1 percent in April 2025, typical level 22.9 percent, today 14.7 percent.">
+    <rect class="hotz" x="30" y="20" width="300" height="39"/>
+    <rect class="coldz" x="30" y="140.9" width="300" height="29.1"/>
+    <line class="grid" x1="30" y1="140" x2="330" y2="140"/>
+    <line class="grid" x1="30" y1="110" x2="330" y2="110"/>
+    <line class="grid" x1="30" y1="80" x2="330" y2="80"/>
+    <line class="grid" x1="30" y1="50" x2="330" y2="50"/>
+    <line class="axis" x1="30" y1="170" x2="330" y2="170"/>
+    <text x="24" y="173" font-size="10" class="m" text-anchor="end">0%</text>
+    <text x="24" y="113" font-size="10" class="m" text-anchor="end">20%</text>
+    <text x="24" y="53" font-size="10" class="m" text-anchor="end">40%</text>
+    <line class="axis" x1="64.7" y1="170" x2="64.7" y2="175"/>
+    <line class="axis" x1="153.4" y1="170" x2="153.4" y2="175"/>
+    <line class="axis" x1="242" y1="170" x2="242" y2="175"/>
+    <text x="64.7" y="187" font-size="10" class="m" text-anchor="middle">2024</text>
+    <text x="153.4" y="187" font-size="10" class="m" text-anchor="middle">2025</text>
+    <text x="242" y="187" font-size="10" class="m" text-anchor="middle">2026</text>
+    <line x1="30" y1="101.3" x2="330" y2="101.3" stroke="var(--fg)" stroke-width="1.2" stroke-dasharray="2 3" opacity=".7"/>
+    <polyline class="strokeA" stroke-width="1.6" stroke-linejoin="round" points="30,117.2 32.9,131.6 35.1,95.6 38,122.9 39.9,142.4 41.6,134 43.6,142.1 45.3,127.4 47.7,150.8 49.6,149.6 51.3,128 53,116.6 54.7,102.5 58.1,109.1 60.1,91.7 61.8,75.8 64,68.3 66.6,112.4 68.3,127.7 70,95.9 71.7,92.6 73.4,91.7 75.1,92 77,81.5 78.7,70.4 80.4,57.8 82.1,68.6 83.8,59.3 85.5,53.3 87.7,90.2 89.4,135.8 91.1,150.8 92.8,124.1 94.5,96.2 96.2,72.8 97.9,46.4 99.1,54.8 100.3,80 101.5,90.5 102.8,113.9 104,125 105.2,133.1 106.4,127.4 107.6,121.1 108.8,112.7 110,104 111.2,72.2 112.5,37.1 113.7,64.4 114.9,56 116.1,53.9 117.3,140 118.5,118.1 119.7,99.8 120.9,94.1 122.2,64.7 123.4,47.9 124.6,66.8 125.8,101.9 127,61.7 128.2,43.7 129.4,66.5 130.6,68 131.9,73.4 133.6,69.2 135.3,65 137,97.1 138.6,102.5 140.3,46.7 142,75.8 143.7,47.9 146.2,43.1 147.9,102.2 149.6,108.5 151.3,144.5 153.2,150.8 155.1,139.1 157.1,116.6 159,72.8 160.7,77.3 162.4,86.3 164.1,98 166.5,134 168.2,139.7 169.9,153.8 171.6,142.7 173.3,131 175,144.5 176.7,165.8 178.4,143 180.4,145.4 182.1,131.3 183.8,114.5 185.5,119.9 187.2,111.2 189.1,122.6 190.8,125 192.5,127.7 194.2,132.2 196.1,117.2 198.8,101.6 200.5,99.5 202.2,99.2 203.9,103.1 205.6,117.8 207.3,112.1 209,96.2 210.7,85.1 212.6,81.5 214.3,76.4 216,81.8 217.7,82.1 219.4,90.2 221.1,96.2 222.8,101.3 224.5,100.7 226.2,86.9 227.9,113.6 229.6,87.2 231.3,122.9 233,89.3 234.9,75.2 236.6,71.9 238.3,87.2 240,72.5 242.2,101.6 243.9,68.6 245.6,62 248,69.5 249.7,75.5 251.4,63.2 253.1,71 254.8,85.4 256.5,85.4 258.2,123.5 259.9,132.5 261.6,135.2 263.3,140 265,99.8 268.4,55.4 270.1,76.7 271.8,98.3 273.5,94.4 275.2,111.5 276.9,100.7 278.6,107 280.3,109.4 282,86 283.7,85.1 285.4,75.5 287.1,80.6 288.8,95.3 290.5,100.7 292.2,100.4 293.9,97.1 295.8,84.8 297.5,83 299.2,96.8 300.9,123.5 302.6,120.5 304.3,130.4 306,125 307.9,131 310.1,112.1 312.5,118.1 314.2,94.4 316.2,100.4 317.9,96.2 319.3,114.2 321,135.5 323,124.1 324.7,114.5 326.4,145.1 328.1,119.9 330,125.9"/>
+    <circle class="dotA" cx="112.5" cy="37.1" r="3.5"/>
+    <text x="118" y="34" font-size="10" font-weight="600">high 44.3%</text>
+    <circle class="coldf" cx="177" cy="166.7" r="3.5"/>
+    <text x="183" y="166" font-size="10" font-weight="600">low 1.1% · Apr 2025</text>
+    <circle class="dotA" cx="330" cy="125.9" r="4.5"/>
+    <text x="330" y="160" font-size="10" font-weight="700" text-anchor="end">today 14.7%</text>
+  </svg>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--fg);opacity:.7"></span>typical level: 22.9%</span>
+    <span><span class="sw" style="background:var(--hot)"></span>overheated</span>
+    <span><span class="sw" style="background:var(--cold)"></span>oversold</span>
+  </div>
+  <p>In 871 days of data, only 176 days were lower than today.</p>
+</section>
+
+<!-- Panel 4: sectors -->
+<section class="card">
+  <h2>Inside the market: a few groups lead, many lag</h2>
+  <svg viewBox="0 0 340 278" role="img" aria-label="Uptrend ratio by sector, from Communication Services at 33.3 percent down to Utilities at 2.7 percent.">
+    <line class="axis" x1="134" y1="8" x2="134" y2="274"/>
+    <g font-size="11">
+      <text x="128" y="23" text-anchor="end">Comm. Services</text>
+      <rect class="fillA" x="134" y="14" width="145.7" height="13" rx="3"/>
+      <text x="283.7" y="24.5" font-size="10">33.3%</text>
+
+      <text x="128" y="47" text-anchor="end">Technology</text>
+      <rect class="fillA" x="134" y="38" width="115.1" height="13" rx="3"/>
+      <text x="253.1" y="48.5" font-size="10">26.3%</text>
+
+      <text x="128" y="71" text-anchor="end">Healthcare</text>
+      <rect class="fillA" x="134" y="62" width="107.6" height="13" rx="3"/>
+      <text x="245.6" y="72.5" font-size="10">24.6%</text>
+
+      <text x="128" y="95" text-anchor="end">Energy</text>
+      <rect class="fillA" x="134" y="86" width="98.9" height="13" rx="3"/>
+      <text x="236.9" y="96.5" font-size="10">22.6%</text>
+
+      <text x="128" y="119" text-anchor="end">Industrials</text>
+      <rect class="fillA" x="134" y="110" width="63.9" height="13" rx="3"/>
+      <text x="201.9" y="120.5" font-size="10">14.6%</text>
+
+      <text x="128" y="143" text-anchor="end">Consumer Cyclical</text>
+      <rect class="fillA" x="134" y="134" width="49.9" height="13" rx="3"/>
+      <text x="187.9" y="144.5" font-size="10">11.4%</text>
+
+      <text x="128" y="167" text-anchor="end">Consumer Defensive</text>
+      <rect class="coldf" x="134" y="158" width="37.6" height="13" rx="3"/>
+      <text x="175.6" y="168.5" font-size="10">8.6%</text>
+
+      <text x="128" y="191" text-anchor="end">Real Estate</text>
+      <rect class="coldf" x="134" y="182" width="33.3" height="13" rx="3"/>
+      <text x="171.3" y="192.5" font-size="10">7.6%</text>
+
+      <text x="128" y="215" text-anchor="end">Financial</text>
+      <rect class="coldf" x="134" y="206" width="17.1" height="13" rx="3"/>
+      <text x="155.1" y="216.5" font-size="10">3.9%</text>
+
+      <text x="128" y="239" text-anchor="end">Basic Materials</text>
+      <rect class="coldf" x="134" y="230" width="13.6" height="13" rx="3"/>
+      <text x="151.6" y="240.5" font-size="10">3.1%</text>
+
+      <text x="128" y="263" text-anchor="end">Utilities</text>
+      <rect class="coldf" x="134" y="254" width="11.8" height="13" rx="3"/>
+      <text x="149.8" y="264.5" font-size="10">2.7%</text>
+    </g>
+  </svg>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--accent)"></span>normal</span>
+    <span><span class="sw" style="background:var(--cold)"></span>marked oversold by the tool</span>
+  </div>
+  <p>The tool counts 10 of 11 sectors as trending up. Still, Financial, the largest group here, has just 23 of 593 stocks in an uptrend.</p>
+</section>
+
+<!-- Panel 5: score -->
+<section class="card">
+  <h2>The tool's overall score: right in the middle</h2>
+  <svg viewBox="0 0 340 66" role="img" aria-label="Score gauge from 0 to 100 with a marker at 50.4.">
+    <rect class="track" x="20" y="22" width="300" height="16" rx="8"/>
+    <rect class="fillA" x="20" y="22" width="151.2" height="16" rx="8"/>
+    <circle cx="171.2" cy="30" r="10" fill="var(--card)" stroke="var(--accent)" stroke-width="4"/>
+    <text x="171.2" y="14" font-size="12" font-weight="700" text-anchor="middle">50.4</text>
+    <text x="20" y="56" font-size="10" class="m">0 · weaker breadth</text>
+    <text x="320" y="56" font-size="10" class="m" text-anchor="end">healthier · 100</text>
+  </svg>
+  <p>Score <b><span data-fact="score">50.4</span></b> out of 100 · Zone: <span class="pill">Neutral</span><br>
+  <span class="small">The tool's exposure guidance for this zone: Reduced Exposure (60-80%).</span></p>
+  <svg viewBox="0 0 340 176" role="img" aria-label="Score ingredients: overall breadth 25, sector participation 87, sector rotation 69, momentum 59, historical context 20." style="margin-top:12px">
+    <g font-size="11">
+      <text x="0" y="12">Overall breadth <tspan class="m">(weight 30%)</tspan></text>
+      <rect class="track" x="0" y="17" width="300" height="10" rx="5"/>
+      <rect class="coldf" x="0" y="17" width="75" height="10" rx="5"/>
+      <text x="306" y="26" font-weight="700">25</text>
+
+      <text x="0" y="46">Sector participation <tspan class="m">(25%)</tspan></text>
+      <rect class="track" x="0" y="51" width="300" height="10" rx="5"/>
+      <rect x="0" y="51" width="261" height="10" rx="5" fill="var(--good)"/>
+      <text x="306" y="60" font-weight="700">87</text>
+
+      <text x="0" y="80">Momentum <tspan class="m">(20%)</tspan></text>
+      <rect class="track" x="0" y="85" width="300" height="10" rx="5"/>
+      <rect class="fillA" x="0" y="85" width="177" height="10" rx="5"/>
+      <text x="306" y="94" font-weight="700">59</text>
+
+      <text x="0" y="114">Sector rotation <tspan class="m">(15%)</tspan></text>
+      <rect class="track" x="0" y="119" width="300" height="10" rx="5"/>
+      <rect class="fillA" x="0" y="119" width="207" height="10" rx="5"/>
+      <text x="306" y="128" font-weight="700">69</text>
+
+      <text x="0" y="148">Historical context <tspan class="m">(10%)</tspan></text>
+      <rect class="track" x="0" y="153" width="300" height="10" rx="5"/>
+      <rect class="coldf" x="0" y="153" width="60" height="10" rx="5"/>
+      <text x="306" y="162" font-weight="700">20</text>
+    </g>
+  </svg>
+  <p>The overall breadth reading is weak, but sector participation is strong, so the blend lands in the middle.</p>
+</section>
+
+<!-- Panel 6: past oversold episodes -->
+<section class="card">
+  <h2>Past dips below the oversold line</h2>
+  <svg viewBox="0 0 340 236" role="img" aria-label="Eight past oversold episodes. Each shows the lowest reading and the reading a few weeks later.">
+    <line class="coldl" x1="158.8" y1="6" x2="158.8" y2="212" stroke-dasharray="3 3"/>
+    <line class="axis" x1="120" y1="212" x2="320" y2="212"/>
+    <text x="120" y="226" font-size="10" class="m" text-anchor="middle">0%</text>
+    <text x="200" y="226" font-size="10" class="m" text-anchor="middle">20%</text>
+    <text x="280" y="226" font-size="10" class="m" text-anchor="middle">40%</text>
+    <g font-size="10">
+      <text x="112" y="25.5" text-anchor="end">Aug 2023 · 9.4%</text>
+      <circle class="dotA" cx="157.6" cy="22" r="5"/>
+      <text x="166" y="25.5" font-weight="600">9.4%</text>
+
+      <text x="112" y="51.5" text-anchor="end">Oct 2023 · 4.3%</text>
+      <line class="strokeA" x1="137.2" y1="48" x2="190.8" y2="48" stroke-width="2"/>
+      <circle class="dotO" cx="137.2" cy="48" r="4"/>
+      <circle class="dotA" cx="190.8" cy="48" r="5"/>
+      <text x="199" y="51.5" font-weight="600">17.7%</text>
+
+      <text x="112" y="77.5" text-anchor="end">Apr 2024 · 5.2%</text>
+      <line class="strokeA" x1="140.8" y1="74" x2="282.8" y2="74" stroke-width="2"/>
+      <circle class="dotO" cx="140.8" cy="74" r="4"/>
+      <circle class="dotA" cx="282.8" cy="74" r="5"/>
+      <text x="291" y="77.5" font-weight="600">40.7%</text>
+
+      <text x="112" y="103.5" text-anchor="end">Dec 2024 · 6.4%</text>
+      <line class="strokeA" x1="145.6" y1="100" x2="243.6" y2="100" stroke-width="2"/>
+      <circle class="dotO" cx="145.6" cy="100" r="4"/>
+      <circle class="dotA" cx="243.6" cy="100" r="5"/>
+      <text x="252" y="103.5" font-weight="600">30.9%</text>
+
+      <text x="112" y="129.5" text-anchor="end">Apr 2025 · 1.1%</text>
+      <line class="strokeA" x1="124.4" y1="126" x2="191.2" y2="126" stroke-width="2"/>
+      <circle class="dotO" cx="124.4" cy="126" r="4"/>
+      <circle class="dotA" cx="191.2" cy="126" r="5"/>
+      <text x="199" y="129.5" font-weight="600">17.8%</text>
+
+      <text x="112" y="155.5" text-anchor="end">Mar 2026 · 8.8%</text>
+      <line class="strokeA" x1="155.2" y1="152" x2="244.4" y2="152" stroke-width="2"/>
+      <circle class="dotO" cx="155.2" cy="152" r="4"/>
+      <circle class="dotA" cx="244.4" cy="152" r="5"/>
+      <text x="253" y="155.5" font-weight="600">31.1%</text>
+
+      <text x="112" y="181.5" text-anchor="end">Nov 2026 · 6.9%</text>
+      <line class="strokeA" x1="147.6" y1="178" x2="184.8" y2="178" stroke-width="2"/>
+      <circle class="dotO" cx="147.6" cy="178" r="4"/>
+      <circle class="dotA" cx="184.8" cy="178" r="5"/>
+      <text x="193" y="181.5" font-weight="600">16.2%</text>
+
+      <text x="112" y="207.5" text-anchor="end">Dec 2026 · 8.3%</text>
+      <circle class="dotO" cx="153.2" cy="204" r="4"/>
+      <text x="166" y="207.5" class="m">too recent to tell</text>
+    </g>
+  </svg>
+  <div class="legend">
+    <span>○ lowest reading</span>
+    <span><span style="color:var(--accent)">●</span> reading a few weeks later</span>
+  </div>
+  <p class="small">Only a handful of cases, and they played out differently. A few past examples can't predict what happens next.</p>
+</section>
+
+<p class="sowhat">Why it matters: a rally carried by many stocks has broad support. Today that support is thin, but not at an extreme.</p>
+<p class="note">This page is educational only and is not investment advice.</p>
+
+</main>
+<p id="explainer-skill" style="font:13px/1.6 system-ui,sans-serif;padding:8px 16px 24px;text-align:center;opacity:.85">Want to analyze uptrend ratio data with AI? <a href="https://tradermonty.github.io/claude-trading-skills/en/skills/uptrend-analyzer/" target="_blank" rel="noopener" style="color:inherit;font-weight:600">Try the Uptrend Analyzer skill for Claude →</a></p></body>
+</html>
